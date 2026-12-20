@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#282626">
+<title>Музика України 2026. Підсумки • NUAM</title>
+<style>
+:root{color-scheme:dark;--bg:#282626;--panel:#383838;--lime:#d7da8b;--blue:#84aafb;--text:#f3f3f3;--dim:#c3c1c1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+header{border-bottom:1px solid #464444;background:#302e2e}
+.wrap{width:min(1180px,92%);margin:auto}
+.top,footer,.head,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top{min-height:72px}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{height:34px;max-width:145px;display:block}
+.brand b{font-size:23px;letter-spacing:-1px}
+[hidden]{display:none!important}
+.brand span{border-left:1px solid #626060;padding-left:18px;color:#dad8d8;font-size:14px}
+.status{font-size:13px;display:flex;align-items:center;gap:9px;color:#d6d4d4}
+.status:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%}
+.head{margin:40px 0 26px;align-items:flex-end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(33px,4.1vw,60px);letter-spacing:-.049em;line-height:1.09}
+h1 span{color:var(--lime)}
+.date{margin:11px 0 0;color:var(--dim);font-size:15px}
+.progress{width:268px;flex-shrink:0;margin-bottom:4px}
+.row{font-size:14px;color:var(--dim)}
+.row strong{font-variant-numeric:tabular-nums;color:var(--text)}
+#steps{display:flex;gap:4px;margin-top:10px}
+#steps i{height:8px;border-radius:2px;background:#504e4e;flex:1}
+#steps i.done{background:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ready{grid-column:span 3;background:var(--panel);padding:26px 28px 22px;--accent:var(--lime);border:1px solid color-mix(in srgb,var(--accent) 60%,#383838)}
+.ready.blue{--accent:var(--blue)}
+.ready h2{color:var(--accent);font-size:clamp(19px,2vw,24px);line-height:1.24;letter-spacing:-.025em}
+.icon{width:30px;height:30px;color:var(--accent);flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.value{font-size:clamp(56px,6vw,84px);font-weight:bold;line-height:1.1;letter-spacing:-.054em;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.description{font-size:16px;color:#e4e4e4;max-width:52ch;margin-bottom:24px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #535353;margin-top:auto;padding-top:16px;gap:10px;color:var(--dim);font-size:14px}
+.meta a,.meta strong{color:var(--accent);font-weight:bold}
+.meta a{display:inline-flex;gap:6px;align-items:center}
+.meta svg{height:15px;width:15px}
+.meter{height:7px;width:36%;border-radius:5px;background:#565656;overflow:hidden}
+.meter i{display:block;width:50.7919%;background:var(--blue);height:100%;border-radius:5px}
+details{font-size:14px;line-height:1.55}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:6px;height:6px;margin:-4px 2px 0 3px}
+details[open] summary:after{transform:rotate(225deg);margin-top:4px}
+summary:hover{color:white}
+.method{margin:18px 0 34px;color:var(--dim)}
+.method p{max-width:890px;margin:12px 0}
+.method strong{color:white}
+.section{font-size:20px;letter-spacing:-.02em}
+.heading{margin-bottom:16px}
+.heading span{font-size:14px;color:#bdbbbb}
+.waiting{grid-column:span 2;background:#313131;border:1px solid #474747;color:#bcbcbc;padding:20px 22px;min-height:145px;gap:14px}
+.waiting .tag{font-size:12px;display:flex;align-items:center;gap:8px;color:#aaa;letter-spacing:.025em}
+.tag i{width:8px;height:8px;border:1px solid #aaa;border-radius:50%}
+.waiting h3{font-size:19px;line-height:1.22;font-weight:600;letter-spacing:-.02em;max-width:31ch}
+.waiting p,.waiting details{color:#aaa;font-size:14px}
+.waiting details p{margin-top:10px}
+footer{font-size:14px;color:#bababa;padding:24px 0 36px;margin-top:32px;border-top:1px solid #494747}
+footer a:last-child{color:var(--blue)}
+@media(max-width:880px){.head{align-items:flex-start;flex-direction:column;margin:28px 0 22px}.progress{width:100%;margin-top:5px}.waiting{grid-column:span 3}.ready{padding:22px}.meter{width:100%}.grid{gap:12px}}
+@media(max-width:630px){.top{min-height:58px}.brand span{display:none}.brand img{height:27px}.wrap{width:calc(100% - 32px)}.ready,.waiting{grid-column:1/-1}.ready{padding:20px}.value{margin:12px 0 8px}.waiting{min-height:0;gap:10px;padding:17px 19px}.waiting h3{font-size:18px}.meter{width:30%}.description{margin-bottom:18px;font-size:15px}.date,.meta{font-size:13px}.heading{margin-bottom:12px}.section{font-size:18px}.method{margin:15px 0 28px}.status{font-size:12px}footer{font-size:13px}.icon{width:25px;height:25px}}
+@media(max-width:380px){.meter{width:100%}.heading{gap:5px}.heading span{font-size:12px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><a href="https://nuam.club" aria-label="NUAM"><img alt="NUAM" src="https://static.wixstatic.com/shapes/c77f36_74a77409cfed4bb4b069509d564822ff.svg" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>NUAM</b></a><span>Музичні підсумки</span></div>
+<div class="status">Робоча версія</div>
+</div></header>
+<main class="wrap">
+<div class="head">
+<div><h1>Музика України <span>2026</span></h1><p class="date">Від 1 січня до <time datetime="2026-12-20">20 грудня 2026 року</time></p></div>
+<div class="progress"><div class="row"><span>Оновлено блоків</span><strong id="counter">2 з 17</strong></div><div id="steps" aria-hidden="true"></div></div>
+</div>
+<section class="grid" aria-label="Оновлені показники">
+<article class="card ready" id="artists">
+<div class="row"><h2>Артистів у базі NUAM</h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.7"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a3.6 3.6 0 0 1 0 7m2 3a5.4 5.4 0 0 1 4 5v1"/></svg></div>
+<div class="value">18&thinsp;184</div>
+<p class="description">Артисти з треками на Spotify. Якщо в артиста кілька профілів, рахуємо його один раз.</p>
+<div class="meta"><span>Станом на 20 грудня</span><a href="https://nuam.club/base" target="_blank" rel="noopener">NUAM Base <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</article>
+<article class="card ready blue" id="active">
+<div class="row"><h2>Активних артистів</h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-7v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg></div>
+<div class="value">9&thinsp;236</div>
+<p class="description">Артисти, які у 2026 році випустили хоча б один музичний реліз самостійно або спільно з іншими.</p>
+<div class="meta"><span><strong>50,79%</strong> артистів у базі</span><div class="meter" aria-hidden="true"><i></i></div></div>
+</article>
+</section>
+<details class="method"><summary>Як ми рахували артистів</summary>
+<p><strong>База NUAM.</strong> Враховуємо записи з назвою та профілем Spotify. Пропускаємо порожні профілі, позначені в базі знаком «+» у стовпці Empty.</p>
+<p><strong>Активність.</strong> Зіставляємо всі профілі артиста з каталогом NUAM 2.0. Враховуємо сингли, мініальбоми, альбоми та компіляції за датою виходу. Для участі у збірці достатньо одного треку. Враховуємо також релізи, пов’язані з дискографією артиста в Spotify. Аудіокниги та майбутні релізи пропускаємо.</p>
+<p>Показано підтверджений мінімум. Ще для двох артистів у базі є дата релізу за 2026 рік, але в каталозі NUAM 2.0 підтвердити ці релізи поки не вдалося.</p>
+</details>
+<div class="heading"><h2 class="section">Ще не оновлено</h2><span id="left">15 блоків</span></div>
+<section class="grid" id="pending" aria-label="Ще не оновлено">
+<article class="card waiting" id="tracks"><div class="tag"><i></i>03 / 17</div><h3>Випущених треків</h3><p>Сингли, мініальбоми, альбоми та компіляції</p></article>
+<article class="card waiting" id="duration"><div class="tag"><i></i>04 / 17</div><h3>Загальна тривалість усіх треків</h3><p>Години, хвилини та дні музики</p></article>
+<article class="card waiting" id="calendar"><div class="tag"><i></i>05 / 17</div><h3>Графік виходу треків</h3><p>Кількість треків за кожен день року</p></article>
+<article class="card waiting" id="weekdays"><div class="tag"><i></i>06 / 17</div><h3>Середня кількість випущених треків на день тижня</h3><p>Від понеділка до неділі</p></article>
+<article class="card waiting" id="extremes"><div class="tag"><i></i>07 / 17</div><h3>Найрелізніший і найспокійніший день</h3><p>Дати й кількість треків</p></article>
+<article class="card waiting" id="languages"><div class="tag"><i></i>08 / 17</div><h3>Якими мовами співали</h3><p>Українська, англійська, російська та інші мови</p></article>
+<article class="card waiting" id="genres"><div class="tag"><i></i>09 / 17</div><h3>Розподіл базових жанрів</h3><p>Кількість треків у кожному жанрі</p></article>
+<article class="card waiting" id="categories"><div class="tag"><i></i>10 / 17</div><h3>Кількість треків за категоріями</h3><details><summary>Усі 33 категорії</summary><p>AI · Рок · Метал · Пост-панк · Хіп-хоп · Електроніка · Phonk · Дуети · Дуети з іноземцями · Кавери · Ремікси · Фолк · Джаз · Акапела · Інструментальна · Chillout · Drone · Живий виступ · Фортепіано · Пісні під фортепіано · Пісні під гітару · Мінусовки · Біти · Альбомні вставки · Hyperpop · Synthwave · Worship · Cinematic · Background music · Оперний вокал · Експериментальна · Естрадні · Різдвяні</p></details></article>
+<article class="card waiting" id="ai"><div class="tag"><i></i>11 / 17</div><h3>Кількість AI-артистів та їхніх треків</h3><p>Кількість проєктів та їхніх треків</p></article>
+<article class="card waiting" id="streams"><div class="tag"><i></i>12 / 17</div><h3>Загальна кількість прослуховувань всіх треків</h3><p>Spotify та YouTube Music</p></article>
+<article class="card waiting" id="debuts"><div class="tag"><i></i>13 / 17</div><h3>Кількість дебютних проєктів</h3><p>Артисти, які дебютували у 2026 році</p></article>
+<article class="card waiting" id="debut-calendar"><div class="tag"><i></i>14 / 17</div><h3>Поява дебютних проєктів протягом року</h3><p>Календар перших релізів</p></article>
+<article class="card waiting" id="debut-genres"><div class="tag"><i></i>15 / 17</div><h3>Розподіл жанрів дебютних проєктів</h3><p>Жанри нових артистів</p></article>
+<article class="card waiting" id="debut-streams"><div class="tag"><i></i>16 / 17</div><h3>Загальна кількість прослуховувань усіх треків дебютних проєктів</h3><p>Spotify та YouTube Music</p></article>
+<article class="card waiting" id="previous-debuts"><div class="tag"><i></i>17 / 17</div><h3>Стан артистів, які дебютували роком раніше</h3><p>Активність дебютантів 2025 року</p></article>
+</section>
+<footer><a href="https://nuam.club">© 2026 NUAM</a><a href="mailto:hi@nuam.club">hi@nuam.club</a></footer>
+</main>
+<script>
+const blocks = document.querySelectorAll('article.card');
+const done = document.querySelectorAll('article.ready').length;
+const remaining = blocks.length - done;
+document.querySelector('#counter').textContent = done + ' з ' + blocks.length;
+const forms = {one:'блок',few:'блоки',many:'блоків'};
+document.querySelector('#left').textContent = remaining + ' ' + forms[new Intl.PluralRules('uk').select(remaining)];
+for (const block of blocks) {
+ const step=document.createElement('i');
+ if(block.classList.contains('ready')) step.className='done';
+ document.querySelector('#steps').append(step);
+}
+</script>
+</body>
+</html>
