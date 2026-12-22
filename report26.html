@@ -798,7 +798,7 @@
           display: none;
         }
       }
-      .blocks-container > .block:nth-child(n+9),
+      .blocks-container > .block:nth-child(n+10),
       .blocks-container > .block:nth-child(3) > .track-table-row {
         filter: grayscale(1);
         opacity: .48;
@@ -1785,7 +1785,7 @@ if (titleEl) {
       genreChartCanvas.parentElement.insertBefore(legendContainer, genreChartCanvas);
 
       const chartLabels = ['pop/indie', 'базовий реп', 'trap', 'rock', 'metal', 'post-punk', 'базова електроніка', 'phonk', 'beats', 'remixes', 'drone'];
-      const chartData = [13442, 7038, 3294, 4578, 1436, 261, 12428, 5536, 2039, 568, 353];
+      const chartData = [11299, 5965, 2338, 3969, 1219, 221, 10005, 3916, 1273, 345, 144];
 
       const chartColors = [
         'rgba(69, 140, 69, 0.5)',
@@ -1802,17 +1802,17 @@ if (titleEl) {
       ];
 
       const genreLinks = {
-        'pop/indie': 'https://open.spotify.com/playlist/2xtEHSBLk9XcO3gaB1qWMC',
-        'базовий реп': 'https://open.spotify.com/playlist/2t7QxwLB0FXYtw8RXCMoxl',
-        trap: 'https://open.spotify.com/playlist/6mkXNh0Mcrq1s20FBulrUH',
-        rock: 'https://open.spotify.com/playlist/3gEY9x5cPy4yrxC16EEw5L',
-        metal: 'https://open.spotify.com/playlist/7LH41OCslw01UFuMEQDKTX',
-        'post-punk': 'https://open.spotify.com/playlist/0ceIW2nMf0RQaIXyrYCqi6',
-        'базова електроніка': 'https://open.spotify.com/playlist/2O7FhRVGAMxeHiFmMhcxe0',
-        phonk: 'https://open.spotify.com/playlist/4uT9PQnv141NQGCwEQAKsC',
-        beats: 'https://open.spotify.com/playlist/3CezyZMEoIIFAioci6zzHl',
-        remixes: 'https://open.spotify.com/playlist/58nHEI7Lq5yMpI9ZEBCool',
-        drone: 'https://open.spotify.com/playlist/3GTaE8v5R8rZOXF9gmnEI3',
+        'pop/indie': 'https://open.spotify.com/playlist/1kUyz42quSd5509j6CKVM6',
+        'базовий реп': 'https://open.spotify.com/playlist/6COfzhIW19WLEzYPMLcUmk',
+        trap: 'https://open.spotify.com/playlist/40iX3LDwqRSAXuveEAShKg',
+        rock: 'https://open.spotify.com/playlist/5JRG9dKYGlL498BqIkCOyn',
+        metal: 'https://open.spotify.com/playlist/4UgDhxP5vty6iQkxNZut1b',
+        'post-punk': 'https://open.spotify.com/playlist/6JW50x5m76mq6zfcEAjV3Q',
+        'базова електроніка': 'https://open.spotify.com/playlist/2RmdxMkV2vh8oErHC0M1ux',
+        phonk: 'https://open.spotify.com/playlist/4Q72LuY4MmMNvBRjwg0f7q',
+        beats: 'https://open.spotify.com/playlist/08VD6ghCJqNgDfUonhvsyr',
+        remixes: 'https://open.spotify.com/playlist/41VStbJRNk9cq44ZCBtixf',
+        drone: 'https://open.spotify.com/playlist/1sLh2nDHEl7BaK1OM5eZD8',
       };
 
       genreChartCanvas.addEventListener('click', function (event) {
@@ -1872,16 +1872,16 @@ if (titleEl) {
 
       const legendHTML = `
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Поп/Інді</strong> <span style="color: #56b156;">13 442 треків</span>
+    <strong>Поп/Інді</strong> <span style="color: #56b156;">11 299 треків</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Хіп-хоп</strong> <span style="color: #FFCE56;">10 332 треків</span>
+    <strong>Хіп-хоп</strong> <span style="color: #FFCE56;">8 301 трек</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Альтернативна музика</strong> <span style="color: #FF6384;">6 234 треків</span>
+    <strong>Альтернативна музика</strong> <span style="color: #FF6384;">5 342 треки</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Електронна музика</strong> <span style="color: #36A2EB;">20 106 трека</span>
+    <strong>Електронна музика</strong> <span style="color: #36A2EB;">15 226 треків</span>
   </div>
 `;
 
