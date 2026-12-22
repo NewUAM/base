@@ -798,7 +798,7 @@
           display: none;
         }
       }
-      .blocks-container > .block:nth-child(n+8),
+      .blocks-container > .block:nth-child(n+9),
       .blocks-container > .block:nth-child(3) > .track-table-row {
         filter: grayscale(1);
         opacity: .48;
@@ -912,7 +912,7 @@
       <div class="block">
         <h3>Якими мовами співали</h3>
         <p class="secondary">
-          Враховуються тільки треки з вокалом — <span class="number">30 946</span>. Решта <span class="number">59 704</span> інструментальних та електронних
+          Враховуються тільки треки з вокалом — <span class="number">25 310</span>. Решта <span class="number">79 939</span> інструментальних та електронних
           треків до статистики не входять.
         </p>
         <p>
@@ -1614,10 +1614,10 @@ if (titleEl) {
       );
 
       const languageLinks = {
-        Українська: 'https://open.spotify.com/playlist/4BVTwWhOExoBwE4fheI8le',
-        Російська: 'https://open.spotify.com/playlist/4QMhlyxGoPoN2bVPrHUhrZ',
-        Англійська: 'https://open.spotify.com/playlist/2iTxFt9tg9yddWMz4h1LcO',
-        Інші: 'https://open.spotify.com/playlist/1o4jAELmb3n6mnYnHt3ya0',
+        Українська: 'https://open.spotify.com/playlist/0yzR1i4XXQLSYVgQcsJk7X',
+        Російська: 'https://open.spotify.com/playlist/0i9Yvv9JAZ7Bda8zuCujl0',
+        Англійська: 'https://open.spotify.com/playlist/06RRHGfTBGA8KHZpVMIsZM',
+        Інші: 'https://open.spotify.com/playlist/01W5OIrb0MNsYJ0wK2Nz7v',
       };
 
       document.getElementById('languageChart').addEventListener('click', function (event) {
@@ -1639,14 +1639,15 @@ if (titleEl) {
       const languageDetails = {
         Російська: {
           genres: {
-            pop: '528 треків',
-            rap: '1460 треків',
-            trap: '845 треків',
-            'rock/metal': '280 треків',
-            'post-punk': '24 трека',
+            pop: '447 треків',
+            rap: '1 263 треки',
+            trap: '438 треків',
+            'rock/metal': '150 треків',
+            'post-punk': '34 треки',
           },
           yearComparison: [
             'Порівняння з минулими роками:',
+            '2025: 10.14% на основі 16 552 артистів',
             '2024: 9.82% на основі 12 392 артистів',
             '2023: 13.15% на основі 8470 артистів',
             '2022: 16.70% на основі 4109 артистів',
@@ -1659,7 +1660,7 @@ if (titleEl) {
         'languageChart',
         'pie',
         ['Українська', 'Російська', 'Англійська', 'Інші'],
-        [24007, 3139, 3465, 335],
+        [19669, 2345, 2888, 411],
         'Мови',
         {
           border: ['#84AAFB'],
@@ -1758,16 +1759,16 @@ if (titleEl) {
 
       const languageLegendHTML = `
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Українська</strong> <span style="color: #36A2EB;">24 007 треків (77.58%)</span>
+    <strong>Українська</strong> <span style="color: #36A2EB;">19 669 треків (77.70%)</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Російська</strong> <span style="color: #FF6384;">3 139 треків (10.14%)</span>
+    <strong>Російська</strong> <span style="color: #FF6384;">2 345 треків (9.26%)</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Англійська</strong> <span style="color: #FFCE56;">3 465 треків (11.20%)</span>
+    <strong>Англійська</strong> <span style="color: #FFCE56;">2 888 треків (11.41%)</span>
   </div>
   <div style="margin-bottom: 2px; color: #FFFFFF;">
-    <strong>Інші</strong> <span style="color: #56b156;">335 треків (1.08%)</span>
+    <strong>Інші</strong> <span style="color: #56b156;">411 треків (1.62%)</span>
   </div>
 `;
 
