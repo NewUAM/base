@@ -804,6 +804,41 @@
         opacity: .48;
         pointer-events: none;
       }
+      /* debut-top */
+      body:has(#debutTop[open]){overflow:hidden}
+      #openDebutTop{font-family:inherit}
+      #debutTop{margin:auto;width:min(850px,95vw);max-width:95vw;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;text-align:left;background:#282626;border:1px solid #666;border-radius:12px;color:#f3f3f3;font:15px/1.35 'CustomFont',Arial,sans-serif;box-shadow:0 14px 70px #0007}
+      #debutTop::backdrop{background:#080708c9}
+      .dt-head{position:sticky;top:0;z-index:1;background:#303030;border-bottom:1px solid #535353}
+      .dt-cap{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 13px;gap:12px}
+      .dt-cap h2{font-size:21px;line-height:1.2;color:#84aafb;margin:0 0 4px}
+      .dt-cap small,.dt-track small,.dt-note,.dt-row.dt-cols,.dt-rank{color:#c4c4c4;font-size:13px}
+      .dt-cap button{width:40px;height:40px;border-radius:50%;font:26px Arial;color:#fff;background:#454545;cursor:pointer;border:0}
+      .dt-cap button:hover{background:#555}
+      .dt-list{list-style:none;margin:0;padding:0}
+      .dt-row{display:grid;grid-template-columns:30px minmax(0,1fr) 96px 118px 105px;gap:12px;align-items:center;padding:11px 20px;text-align:right;font-variant-numeric:tabular-nums}
+      .dt-list .dt-row{border-bottom:1px solid #434343}
+      .dt-list .dt-row:hover{background:#373737}
+      .dt-row.dt-cols{padding-top:6px;padding-bottom:9px}
+      .dt-row>:nth-child(-n+2){text-align:left}
+      .dt-track{overflow-wrap:anywhere}
+      .dt-track a{color:#84aafb;font-weight:bold;text-decoration:none}
+      .dt-track a:hover,.dt-track a:focus-visible{text-decoration:underline}
+      .dt-track small{display:block;margin-top:3px}
+      .dt-sp small,.dt-yt small{display:none}
+      .dt-list li:nth-child(-n+3) .dt-rank,.dt-total{color:#d7da8b;font-weight:bold}
+      .dt-note{padding:14px 20px}
+      @media(max-width:700px){
+        .dt-cap,.dt-note{padding:12px}
+        .dt-cap h2{font-size:17px}
+        .dt-cap small,.dt-track small,.dt-note{font-size:12px}
+        .dt-row.dt-cols{display:none}
+        .dt-row{grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:12px;font-size:14px}
+        .dt-total{grid-area:1/3}
+        .dt-sp,.dt-yt{grid-column:2/-1;font-size:12px;display:flex;justify-content:space-between;line-height:1.25}
+        .dt-sp small,.dt-yt small{display:inline;color:#bbb;font-size:inherit}
+      }
+      /* end-debut-top */
     </style>
   </head>
   <body>
@@ -1210,6 +1245,163 @@
         <h3>Загальна кількість прослуховувань усіх треків дебютних проєктів</h3>
         <p>71 918 917</p>
         <p class="secondary">На основі прослуховувань 3 008 треків дебютних артистів на Spotify та YouTube Music</p>
+        <!-- debut-top -->
+        <button id="openDebutTop" type="button" aria-haspopup="dialog" aria-controls="debutTop" class="track-table-button">Відкрити топ-20 треків</button>
+        <dialog id="debutTop" aria-labelledby="dtTitle">
+          <div class="dt-head">
+            <div class="dt-cap"><div><h2 id="dtTitle">Топ-20 треків дебютантів</h2><small>60 839 573 прослуховувань на Spotify та YouTube Music</small></div>
+            <form method="dialog"><button type="submit" aria-label="Закрити" autofocus>×</button></form></div>
+            <div class="dt-row dt-cols"><span>№</span><span>Трек і виконавці</span><span>Spotify</span><span>YouTube Music</span><span>Разом</span></div>
+          </div>
+          <ol class="dt-list"><li class="dt-row">
+ <span class="dt-rank">1</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6osAD4C56TexSOBouUjcyO">Молодість</a><small>100лиця, MOTANA</small></span>
+ <span class="dt-sp"><small>Spotify </small>1 792 824</span>
+ <span class="dt-yt"><small>YouTube Music </small>7 812 865</span>
+ <strong class="dt-total">9 605 689</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">2</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7c9JnkI40pPXGUU2j1nVQb">Ви дівчата</a><small>melos, Софія Мелешенко</small></span>
+ <span class="dt-sp"><small>Spotify </small>948 455</span>
+ <span class="dt-yt"><small>YouTube Music </small>7 910 087</span>
+ <strong class="dt-total">8 858 542</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">3</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4lsQbnwUCPXjPJZ84JFLtp">Кажи мені правду</a><small>HUDAK, 100лиця, Chico, Qatoshi, MOTANA</small></span>
+ <span class="dt-sp"><small>Spotify </small>1 794 514</span>
+ <span class="dt-yt"><small>YouTube Music </small>6 055 917</span>
+ <strong class="dt-total">7 850 431</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">4</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4eMm0hi0kTPJ2IMZG2HFNu">Розцвіла</a><small>MOTANA</small></span>
+ <span class="dt-sp"><small>Spotify </small>714 841</span>
+ <span class="dt-yt"><small>YouTube Music </small>6 266 923</span>
+ <strong class="dt-total">6 981 764</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">5</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2NZPExBlpDpqSvtqSXLXaN">Очі</a><small>Kalush Orchestra, melos</small></span>
+ <span class="dt-sp"><small>Spotify </small>1 579 456</span>
+ <span class="dt-yt"><small>YouTube Music </small>4 040 996</span>
+ <strong class="dt-total">5 620 452</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">6</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/02aiwBBl7QgK2gAhwjUu7S">БУСИ</a><small>PANI BABLOVSKA</small></span>
+ <span class="dt-sp"><small>Spotify </small>685 721</span>
+ <span class="dt-yt"><small>YouTube Music </small>3 899 473</span>
+ <strong class="dt-total">4 585 194</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">7</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2Bo0NIXm0NCSLCEJeqvMKT">Поділ</a><small>melos</small></span>
+ <span class="dt-sp"><small>Spotify </small>596 247</span>
+ <span class="dt-yt"><small>YouTube Music </small>2 602 307</span>
+ <strong class="dt-total">3 198 554</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">8</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2HhzDPrdIDG9TFvUhe4y4K">ТИПУ ПАРА</a><small>NOTNA</small></span>
+ <span class="dt-sp"><small>Spotify </small>607 528</span>
+ <span class="dt-yt"><small>YouTube Music </small>2 310 658</span>
+ <strong class="dt-total">2 918 186</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">9</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0lLEIktROBGHW5g4XgHPu5">Дама при грошах</a><small>PANI BABLOVSKA</small></span>
+ <span class="dt-sp"><small>Spotify </small>316 719</span>
+ <span class="dt-yt"><small>YouTube Music </small>1 984 857</span>
+ <strong class="dt-total">2 301 576</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">10</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2z4sRGK0ng0Q3KdNcVRnRn">На коні</a><small>MOTANA</small></span>
+ <span class="dt-sp"><small>Spotify </small>507 213</span>
+ <span class="dt-yt"><small>YouTube Music </small>1 601 123</span>
+ <strong class="dt-total">2 108 336</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">11</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1HS6C1dTm4prv2BwmWKrvQ">Красива</a><small>PANI BABLOVSKA</small></span>
+ <span class="dt-sp"><small>Spotify </small>52 571</span>
+ <span class="dt-yt"><small>YouTube Music </small>1 661 673</span>
+ <strong class="dt-total">1 714 244</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">12</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0RhNYKyoqwVfBZPmlyXAWk">Давай ще раз</a><small>Lora</small></span>
+ <span class="dt-sp"><small>Spotify </small>249 627</span>
+ <span class="dt-yt"><small>YouTube Music </small>947 014</span>
+ <strong class="dt-total">1 196 641</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">13</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0PRbHBx9q2X3Ts13kMrGq6">Цілуй мене</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify </small>182 374</span>
+ <span class="dt-yt"><small>YouTube Music </small>453 313</span>
+ <strong class="dt-total">635 687</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">14</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4yjmd0IJ602UcilU3SctXX">НЕ колискова</a><small>Еріка Колесніченко, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify </small>385 557</span>
+ <span class="dt-yt"><small>YouTube Music </small>207 535</span>
+ <strong class="dt-total">593 092</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">15</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4vFgtxajcdEkMzbCP2tIPW">Загадав</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify </small>142 357</span>
+ <span class="dt-yt"><small>YouTube Music </small>432 706</span>
+ <strong class="dt-total">575 063</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">16</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6IosNyoHgcY1rZKChzFMst">Пальці на вустах</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify </small>145 160</span>
+ <span class="dt-yt"><small>YouTube Music </small>389 407</span>
+ <strong class="dt-total">534 567</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">17</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0QGaABkrxCDdnNy4jB54nj">Lady on the Beach</a><small>PANI BABLOVSKA</small></span>
+ <span class="dt-sp"><small>Spotify </small>104 798</span>
+ <span class="dt-yt"><small>YouTube Music </small>327 113</span>
+ <strong class="dt-total">431 911</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">18</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/185GKaFjIZIXWLitbCKAce">Hero_in - FZ edition</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify </small>66 872</span>
+ <span class="dt-yt"><small>YouTube Music </small>314 924</span>
+ <strong class="dt-total">381 796</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">19</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7klO31bHORfXXsjXyaFtZc">Покоління Д</a><small>Криза Середнього Віку</small></span>
+ <span class="dt-sp"><small>Spotify </small>56 033</span>
+ <span class="dt-yt"><small>YouTube Music </small>321 088</span>
+ <strong class="dt-total">377 121</strong>
+</li>
+<li class="dt-row">
+ <span class="dt-rank">20</span>
+ <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/50cwR89rsvkf9VDyRZJnru">Гралися в любов</a><small>Lora</small></span>
+ <span class="dt-sp"><small>Spotify </small>66 340</span>
+ <span class="dt-yt"><small>YouTube Music </small>304 387</span>
+ <strong class="dt-total">370 727</strong>
+</li></ol>
+          <div class="dt-note">Враховано всі треки за участю дебютантів, зокрема спільні роботи. На Spotify враховано понад 1 000 прослуховувань на трек, на YouTube Music — лише аудіо без переглядів кліпів. Назва треку відкриває його у Spotify.</div>
+        </dialog>
+        <script>
+          (()=>{const d=document.getElementById('debutTop');
+          document.getElementById('openDebutTop').addEventListener('click',()=>{d.showModal();d.scrollTop=0});
+          d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();
+          if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()})})();
+        </script>
+        <!-- end-debut-top -->
       </div>
 
       <!-- 18 -->
