@@ -798,7 +798,7 @@
           display: none;
         }
       }
-      .blocks-container > .block:nth-child(n+15),
+      .blocks-container > .block:nth-child(n+16),
       .blocks-container > .block:nth-child(3) > .track-table-row {
         filter: grayscale(1);
         opacity: .48;
@@ -1578,7 +1578,17 @@ if (titleEl) {
           });
         }
 
-        if (id === 'releaseChart' || id === 'debutChart') {
+        if (id === 'debutGenresChart') {
+          options.responsive = false;
+          options.maintainAspectRatio = false;
+          options.scales.x = { display: true, ticks: { autoSkip: false, minRotation: 70, maxRotation: 70, color: "#f3f3f3" } };
+          options.scales.y = { display: true, beginAtZero: true, grace: "10%", ticks: { precision: 0, color: "#f3f3f3" } };
+          options.plugins.datalabels = { display: true, anchor: "end", align: "end", color: "#f3f3f3", font: { size: 11 } };
+          modalCanvas.width = Math.max(modalCanvas.parentElement.clientWidth, data.labels.length * 26 + 72);
+          modalCanvas.height = Math.max(280, Math.min(650, window.innerHeight * 0.72));
+          modalCanvas.style.flex = "none";
+          modalCanvas.parentElement.scrollLeft = 0;
+        } else if (id === 'releaseChart' || id === 'debutChart') {
           options.plugins.legend.display = false;
           options.maintainAspectRatio = false;
           options.responsive = false;
@@ -1993,34 +2003,8 @@ if (titleEl) {
       createChart(
         'debutGenresChart',
         'bar',
-        [
-          'pop',
-          'rap',
-          'rock',
-          'indie',
-          'electronic',
-          'kid',
-          'metal',
-          'trap',
-          'folk',
-          'experimental',
-          'electropop',
-          'instrumental',
-          'black',
-          'estrada',
-          'phonk',
-          'bard',
-          'ambient',
-          'beats',
-          'breaks',
-          'post-punk',
-          'punk',
-          'spoken word',
-          'worship',
-          'hardcore',
-          'thrash metal',
-        ],
-        [546, 256, 209, 118, 104, 78, 72, 45, 29, 28, 23, 23, 16, 16, 13, 12, 8, 8, 8, 7, 7, 7, 7, 6, 5],
+        ["pop","rock","rap","indie","electronic","kid","metal","trap","instrumental","electropop","estrada","experimental","folk","emo","punk","bard","ambient","hardcore","hyperpop","spoken word","worship","black","breaks","phonk","death","doom","jazz","neosoul","pop punk","piano","thrash metal","trip-hop","country","covers","grindcore","grunge","metalcore","post-punk","shoegaze","surf","traditional","beats","blues","chanson","choir","cinematic","dark","dream pop","drill","for children","guitar","horror punk","humor","industrial","jazz rock","opera","prog. metal","prog. rock","project","reggae","saxophone","slowcore","synthwave"],
+        [363,131,125,76,56,53,52,27,20,18,15,12,12,10,10,9,8,8,8,8,7,6,6,6,5,5,5,4,4,3,3,3,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
         'Жанри дебютів',
         { border: '#84AAFB', background: 'rgba(132, 170, 251, 0.2)' },
       );
