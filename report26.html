@@ -367,7 +367,28 @@ dialog::backdrop{background:#080910b8;backdrop-filter:blur(4px)}
 .prose p{margin-top:12px;color:#d6d5dc;font-size:15px}
 .prose h3:not(:first-child){margin-top:22px}
 .empty{padding:22px 0;text-align:center;color:var(--muted)}
-.optional{grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr))}
+.breakdown{--tone:var(--aqua);--glow:color-mix(in srgb,var(--tone) 6%,transparent)}
+#labels{--tone:var(--violet)}
+#milestones{--tone:var(--mint);margin-top:var(--gap)}
+.breakdown h3{display:flex;align-items:center;gap:10px}
+.breakdown h3 .ic{width:22px;height:22px;color:var(--tone)}
+.breakrows{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.breakrows .measure span:first-child{overflow-wrap:anywhere}
+.breakrows .track i[style^="width:0%"]{min-width:0}
+.await{display:flex;gap:16px;align-items:center;min-height:34px;color:var(--muted);font-size:14px}
+.await i{height:8px;flex:1;border-radius:5px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--tone) 32%,transparent) 0 2px,transparent 2px 5px),#1b1a2066}
+.await b,.thresholds b{color:var(--txt);font-size:22px;line-height:1.15}
+.thresholds{display:grid;grid-template-columns:repeat(5,1fr)}
+.thresholds>div{display:grid;gap:5px;padding-left:var(--pad);border-left:1px solid var(--line)}
+.thresholds>div:first-child{padding-left:0;border:0}
+.thresholds span{font-size:14px;color:var(--muted)}
+@media(max-width:600px){
+ .thresholds{grid-template-columns:1fr}
+ .thresholds>div{display:flex;align-items:center;justify-content:space-between;border-left:0;padding:0;min-height:36px}
+ .thresholds>div+div{border-top:1px solid #ffffff0c}
+ .breakdown .note{font-size:13px}.breakrows{margin-top:12px;padding-top:8px}
+ .await{gap:12px;font-size:13px}
+}
 @media (hover:hover){
  a:hover,.flat:hover,.title a:hover b,.title a:hover,.platform a:hover,.results a:hover,.footlinks a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
  .metric:hover,.tags a:hover,.btn:hover,.icon:hover,.switch button:hover,.calendar button:hover,.pager button:not(:disabled):hover{border-color:#84aafb88;background-color:#414657;text-decoration:none}
@@ -631,10 +652,29 @@ dialog::backdrop{background:#080910b8;backdrop-filter:blur(4px)}
 <article id="artists" class="card"></article>
 <article id="duration" class="card"></article>
 </div>
+<div class="grid pair">
+<article id="cities" class="card breakdown">
+<h3>Міста артистів</h3>
+<p class="note">Кількість активних артистів за містами</p>
+<div class="breakrows"><div class="await"><span>Дані готуються</span><i aria-hidden="true"></i><b aria-label="Ще немає даних">—</b></div></div>
+</article>
+<article id="labels" class="card breakdown">
+<h3>Музичні лейбли</h3>
+<p class="note">Кількість релізів за лейблами</p>
+<div class="breakrows"><div class="await"><span>Дані готуються</span><i aria-hidden="true"></i><b aria-label="Ще немає даних">—</b></div></div>
+</article>
+</div>
 </section>
 <section id="plays" aria-labelledby="playTitle" tabindex="-1">
 <div class="head"><h2 id="playTitle">Прослуховування</h2><button id="playInfo" class="flat">Що враховано</button></div>
 <article id="listen" class="card"></article>
+<article id="milestones" class="card breakdown">
+<h3>Рубежі прослуховувань у Spotify</h3>
+<p class="note">Скільки треків набрали щонайменше вказану кількість прослуховувань</p>
+<div class="breakrows">
+<div class="thresholds"><div><span>1 тис.</span><b aria-label="Ще немає даних">—</b></div><div><span>10 тис.</span><b aria-label="Ще немає даних">—</b></div><div><span>100 тис.</span><b aria-label="Ще немає даних">—</b></div><div><span>1 млн</span><b aria-label="Ще немає даних">—</b></div><div><span>10 млн</span><b aria-label="Ще немає даних">—</b></div></div>
+</div>
+</article>
 </section>
 <section id="genres" aria-labelledby="genreTitle" tabindex="-1">
 <div class="head"><h2 id="genreTitle">Жанри й мови</h2></div>
@@ -654,7 +694,6 @@ dialog::backdrop{background:#080910b8;backdrop-filter:blur(4px)}
 <p class="note"><strong>Жирним шрифтом</strong> виділено дебютантів. Натисніть на кількість прослуховувань або переглядів, щоб відкрити трек чи кліп.</p>
 <div id="ranking"></div><div id="pager"></div></div>
 </section>
-<div id="extra"></div>
 </main>
 <footer class="wrap" id="bottom"></footer>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialoghead"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Закрити" autofocus></button></div><div id="inside"></div></dialog>
@@ -682,6 +721,8 @@ const dataMonths=month.map((name,i)=>({name,i,indices:[]}));
 S.calendar.labels.forEach((label,index)=>dataMonths[+label.slice(3)-1].indices.push(index));
 const months=dataMonths.filter(m=>m.indices.length);
 const marks={
+pin:'M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+disc:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM14.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM6 11a6 6 0 0 1 5-5m7 7a6 6 0 0 1-5 5',
 calendar:'M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.3M7 17.5h1m4 0h1',
 track:'M9 17V5l11-2v12M9 9l11-2M9 17c0 4.7-7 5-7 1s7-4 7-1Zm11-2c0 4.7-7 5-7 1s7-4 7-1Z',
 person:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1M18 4a4 4 0 0 1 0 7m1 3a5 5 0 0 1 3 5v1',
@@ -954,16 +995,13 @@ function ranking(){
 $('clips').onclick=()=>{if(!withClips){withClips=true;page=0;ranking()}};
 $('audio').onclick=()=>{if(withClips){withClips=false;page=0;ranking()}};
 search.oninput=()=>{page=0;ranking()};ranking();
-// Optional, unpublished NUAM 2.0 modules. Only render dated, non-empty, valid series.
-if(extra.date===S.date){
- const panels=[];
- for(const [key,title,caption] of [['cities','Міста артистів','Кількість активних артистів за містами'],['labels','Музичні лейбли','Кількість релізів за лейблами'],['milestones','Рубежі прослуховувань','Кількість треків, що подолали вказаний поріг у Spotify']]){
-  const rows=extra[key];
-  if(!Array.isArray(rows)||!rows.length||!rows.every(r=>r&&typeof r.name==='string'&&r.name.trim()&&Number.isSafeInteger(r.count)&&r.count>=0))continue;
-  const high=rows.reduce((n,r)=>Math.max(n,r.count),0);
-  panels.push(`<article class="card"><h3>${title}</h3>${note(caption)}<div class="lists">${rows.map((r,i)=>measure(r.name,r.count,high,i)).join('')}</div></article>`);
- }
- if(panels.length)$('extra').innerHTML=`<section><div class="head"><h2>Більше про українську музику</h2></div><div class="grid optional">${panels.join('')}</div></section>`;
+// Keep each section visible until a valid series for the same report date arrives.
+for(const [id,symbol] of [['cities','pin'],['labels','disc'],['milestones','spotify']]){
+ const panel=$(id),box=panel.querySelector('.breakrows'),rows=extra[id];
+ panel.querySelector('h3').insertAdjacentHTML('afterbegin',icon(symbol));
+ if(extra.date!==S.date||!Array.isArray(rows)||!rows.length||!rows.every(r=>r&&typeof r.name==='string'&&r.name.trim()&&Number.isSafeInteger(r.count)&&r.count>=0))continue;
+ const high=rows.reduce((max,r)=>Math.max(max,r.count),0);
+ box.innerHTML=rows.map((r,i)=>measure(r.name,r.count,high,i)).join('');
 }
 $('bottom').innerHTML=`<div class="footlinks"><a ${href(links.home)}>© 2026 NUAM</a><a ${href(links.telegram)}>Telegram</a><a ${href(links.instagram)}>Instagram</a><a ${href(links.email)}>hi@nuam.club</a><a ${href(links.contact)}>Зв’язатися з автором</a></div><a class="flat" href="#overview">Нагору ${icon('up')}</a>`;
 document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.dayBars button'))hide()});
