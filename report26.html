@@ -807,7 +807,7 @@
       /* debut-top */
       body:has(#debutTop[open]){overflow:hidden}
       #openDebutTop{font-family:inherit}
-      #debutTop{margin:auto;width:min(850px,95vw);max-width:95vw;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;text-align:left;background:#282626;border:1px solid #666;border-radius:12px;color:#f3f3f3;font:15px/1.35 'CustomFont',Arial,sans-serif;box-shadow:0 14px 70px #0007}
+      #debutTop{margin:auto;width:min(1000px,95vw);max-width:95vw;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;text-align:left;background:#282626;border:1px solid #666;border-radius:12px;color:#f3f3f3;font:15px/1.35 'CustomFont',Arial,sans-serif;box-shadow:0 14px 70px #0007}
       #debutTop::backdrop{background:#080708c9}
       .dt-head{position:sticky;top:0;z-index:1;background:#303030;border-bottom:1px solid #535353}
       .dt-cap{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 13px;gap:12px}
@@ -816,27 +816,57 @@
       .dt-cap button{width:40px;height:40px;border-radius:50%;font:26px Arial;color:#fff;background:#454545;cursor:pointer;border:0}
       .dt-cap button:hover{background:#555}
       .dt-list{list-style:none;margin:0;padding:0}
-      .dt-row{display:grid;grid-template-columns:30px minmax(0,1fr) 96px 118px 105px;gap:12px;align-items:center;padding:11px 20px;text-align:right;font-variant-numeric:tabular-nums}
+      .dt-row{display:grid;grid-template-columns:26px minmax(0,1fr) 94px 118px 94px 104px;gap:12px;align-items:center;padding:11px 20px;text-align:right;font-variant-numeric:tabular-nums}
       .dt-list .dt-row{border-bottom:1px solid #434343}
       .dt-list .dt-row:hover{background:#373737}
       .dt-row.dt-cols{padding-top:6px;padding-bottom:9px}
       .dt-row>:nth-child(-n+2){text-align:left}
       .dt-track{overflow-wrap:anywhere}
-      .dt-track a{color:#84aafb;font-weight:bold;text-decoration:none}
-      .dt-track a:hover,.dt-track a:focus-visible{text-decoration:underline}
       .dt-track small{display:block;margin-top:3px}
-      .dt-sp small,.dt-yt small{display:none}
+      .dt-sp small,.dt-yt small,.dt-clip small{display:none}
       .dt-list li:nth-child(-n+3) .dt-rank,.dt-total{color:#d7da8b;font-weight:bold}
       .dt-note{padding:14px 20px}
-      @media(max-width:700px){
+      @media(max-width:820px){
         .dt-cap,.dt-note{padding:12px}
         .dt-cap h2{font-size:17px}
         .dt-cap small,.dt-track small,.dt-note{font-size:12px}
         .dt-row.dt-cols{display:none}
         .dt-row{grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:12px;font-size:14px}
         .dt-total{grid-area:1/3}
-        .dt-sp,.dt-yt{grid-column:2/-1;font-size:12px;display:flex;justify-content:space-between;line-height:1.25}
-        .dt-sp small,.dt-yt small{display:inline;color:#bbb;font-size:inherit}
+        .dt-sp,.dt-yt,.dt-clip{grid-column:2/-1;font-size:12px;display:flex;justify-content:space-between;line-height:1.25}
+        .dt-sp small,.dt-yt small,.dt-clip small{display:inline;color:#bbb;font-size:inherit}
+      }
+      .dt-tools{display:flex;gap:16px;align-items:center;padding:0 20px 12px}
+      .dt-tools small{font:13px/1.4 Arial,sans-serif;color:#ccc}
+      .dt-tools div{display:flex;background:#222;border-radius:8px;padding:3px;flex-shrink:0}
+      .dt-tools button{font:600 14px/1 Arial,sans-serif;background:transparent;color:#ccc;cursor:pointer;padding:10px 14px;border:0;border-radius:6px}
+      .dt-tools button[aria-pressed=true]{color:#222;background:#84aafb}
+      #debutTop :focus-visible{outline:2px solid #d7da8b;outline-offset:2px}
+      .dt-row[hidden],.dt-audio .dt-clip{display:none}
+      .dt-track{font-size:16px;color:#f3f3f3}
+      .dt-track small{font:normal 14px/1.4 Arial,sans-serif;color:#bdbdbd}
+      .dt-track strong,.dt-tools strong{color:#fff;font-weight:700}
+      .dt-empty{color:#999}
+      .dt-row a{color:#9abaff;text-decoration:underline;text-decoration-color:#9abaff77;text-underline-offset:3px;display:inline-block;padding:5px 0}
+      .dt-row a:hover{color:#fff}
+      @media(min-width:821px){
+        .dt-audio .dt-row{grid-template-columns:26px minmax(0,1fr) 105px 119px 110px}
+      }
+      @media(max-width:820px){
+        .dt-tools{flex-wrap:wrap;gap:7px;padding:0 12px 10px}
+        .dt-tools small{font-size:12px}
+        .dt-cap{padding-bottom:8px}
+        .dt-track{font-size:15px}
+        .dt-row a{padding:6px 0}
+        .dt-row{row-gap:1px}
+        .dt-track small{margin-bottom:3px;font-size:13px}
+        .dt-row .dt-sp,.dt-row .dt-yt,.dt-row .dt-clip{font-size:13px;min-height:26px;align-items:center}
+        .dt-audio .dt-row .dt-clip{display:none}
+      }
+      @media(max-height:490px){
+        #debutTop .dt-tools small{display:none}
+        #debutTop .dt-cap{padding-block:5px}
+        #debutTop .dt-tools{padding-bottom:5px}
       }
       /* end-debut-top */
     </style>
@@ -1246,157 +1276,950 @@
         <p>71 918 917</p>
         <p class="secondary">На основі прослуховувань 3 008 треків дебютних артистів на Spotify та YouTube Music</p>
         <!-- debut-top -->
-        <button id="openDebutTop" type="button" aria-haspopup="dialog" aria-controls="debutTop" class="track-table-button">Відкрити топ-20 треків</button>
+        <button id="openDebutTop" type="button" aria-haspopup="dialog" aria-controls="debutTop" class="track-table-button">Відкрити топ-100 треків</button>
         <dialog id="debutTop" aria-labelledby="dtTitle">
           <div class="dt-head">
-            <div class="dt-cap"><div><h2 id="dtTitle">Топ-20 треків дебютантів</h2><small>60 839 573 прослуховувань на Spotify та YouTube Music</small></div>
+            <div class="dt-cap"><div><h2 id="dtTitle">Топ-100 треків дебютантів</h2><small id="dtSum" aria-live="polite">96 896 576 прослуховувань і переглядів</small></div>
             <form method="dialog"><button type="submit" aria-label="Закрити" autofocus>×</button></form></div>
-            <div class="dt-row dt-cols"><span>№</span><span>Трек і виконавці</span><span>Spotify</span><span>YouTube Music</span><span>Разом</span></div>
+            <div class="dt-tools"><div role="group" aria-label="Режим рейтингу"><button type="button" aria-pressed="true" data-mode="pos">З кліпами</button><button type="button" aria-pressed="false" data-mode="sound">Без кліпів</button></div>
+            <small><strong>Дебютанти</strong> виділені жирним. Натисни на число, щоб відкрити трек або кліп.</small></div>
+            <div class="dt-row dt-cols"><span>№</span><span>Трек і виконавці</span><span>Spotify</span><span>YouTube Music</span><span class="dt-clip">Кліп</span><span>Разом</span></div>
           </div>
-          <ol class="dt-list"><li class="dt-row">
+          <ol class="dt-list"><li class="dt-row" data-pos="1" data-sound="1" data-total="14722879" data-audio="9605689">
  <span class="dt-rank">1</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6osAD4C56TexSOBouUjcyO">Молодість</a><small>100лиця, MOTANA</small></span>
- <span class="dt-sp"><small>Spotify </small>1 792 824</span>
- <span class="dt-yt"><small>YouTube Music </small>7 812 865</span>
- <strong class="dt-total">9 605 689</strong>
+ <span class="dt-track">Молодість<small>100лиця, <strong>MOTANA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6osAD4C56TexSOBouUjcyO" aria-label="Spotify · 1 792 824">1 792 824</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=r0EDDcUQpgQ" aria-label="YouTube Music · 7 812 865">7 812 865</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_yhDLisf5oo" aria-label="Кліп · 5 117 190">5 117 190</a></span>
+ <strong class="dt-total">14 722 879</strong>
 </li>
-<li class="dt-row">
+<li class="dt-row" data-pos="2" data-sound="3" data-total="13946931" data-audio="7850431">
  <span class="dt-rank">2</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7c9JnkI40pPXGUU2j1nVQb">Ви дівчата</a><small>melos, Софія Мелешенко</small></span>
- <span class="dt-sp"><small>Spotify </small>948 455</span>
- <span class="dt-yt"><small>YouTube Music </small>7 910 087</span>
+ <span class="dt-track">Кажи мені правду<small>HUDAK, 100лиця, Chico, Qatoshi, <strong>MOTANA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4lsQbnwUCPXjPJZ84JFLtp" aria-label="Spotify · 1 794 514">1 794 514</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=l2YIqTE9dD8" aria-label="YouTube Music · 6 055 917">6 055 917</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=sA9pcRoOUJY" aria-label="Кліп · 6 096 500">6 096 500</a></span>
+ <strong class="dt-total">13 946 931</strong>
+</li>
+<li class="dt-row" data-pos="3" data-sound="6" data-total="11967037" data-audio="4585194">
+ <span class="dt-rank">3</span>
+ <span class="dt-track">БУСИ<small><strong>PANI BABLOVSKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/02aiwBBl7QgK2gAhwjUu7S" aria-label="Spotify · 685 721">685 721</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=vgM0gjfoXpo" aria-label="YouTube Music · 3 899 473">3 899 473</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=vxc6zUkWLrA" aria-label="Кліп · 7 381 843">7 381 843</a></span>
+ <strong class="dt-total">11 967 037</strong>
+</li>
+<li class="dt-row" data-pos="4" data-sound="5" data-total="8938903" data-audio="5620452">
+ <span class="dt-rank">4</span>
+ <span class="dt-track">Очі<small>Kalush Orchestra, <strong>melos</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2NZPExBlpDpqSvtqSXLXaN" aria-label="Spotify · 1 579 456">1 579 456</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=kb6DZG3gL3o" aria-label="YouTube Music · 4 040 996">4 040 996</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=qfzbijsKveQ" aria-label="Кліп · 3 318 451">3 318 451</a></span>
+ <strong class="dt-total">8 938 903</strong>
+</li>
+<li class="dt-row" data-pos="5" data-sound="2" data-total="8858542" data-audio="8858542">
+ <span class="dt-rank">5</span>
+ <span class="dt-track">Ви дівчата<small><strong>melos</strong>, Софія Мелешенко</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7c9JnkI40pPXGUU2j1nVQb" aria-label="Spotify · 948 455">948 455</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=5F7AzpAsIYc" aria-label="YouTube Music · 7 910 087">7 910 087</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">8 858 542</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">3</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4lsQbnwUCPXjPJZ84JFLtp">Кажи мені правду</a><small>HUDAK, 100лиця, Chico, Qatoshi, MOTANA</small></span>
- <span class="dt-sp"><small>Spotify </small>1 794 514</span>
- <span class="dt-yt"><small>YouTube Music </small>6 055 917</span>
- <strong class="dt-total">7 850 431</strong>
-</li>
-<li class="dt-row">
- <span class="dt-rank">4</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4eMm0hi0kTPJ2IMZG2HFNu">Розцвіла</a><small>MOTANA</small></span>
- <span class="dt-sp"><small>Spotify </small>714 841</span>
- <span class="dt-yt"><small>YouTube Music </small>6 266 923</span>
+<li class="dt-row" data-pos="6" data-sound="4" data-total="6981764" data-audio="6981764">
+ <span class="dt-rank">6</span>
+ <span class="dt-track">Розцвіла<small><strong>MOTANA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4eMm0hi0kTPJ2IMZG2HFNu" aria-label="Spotify · 714 841">714 841</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=aVrh5c5B7ME" aria-label="YouTube Music · 6 266 923">6 266 923</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">6 981 764</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">5</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2NZPExBlpDpqSvtqSXLXaN">Очі</a><small>Kalush Orchestra, melos</small></span>
- <span class="dt-sp"><small>Spotify </small>1 579 456</span>
- <span class="dt-yt"><small>YouTube Music </small>4 040 996</span>
- <strong class="dt-total">5 620 452</strong>
-</li>
-<li class="dt-row">
- <span class="dt-rank">6</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/02aiwBBl7QgK2gAhwjUu7S">БУСИ</a><small>PANI BABLOVSKA</small></span>
- <span class="dt-sp"><small>Spotify </small>685 721</span>
- <span class="dt-yt"><small>YouTube Music </small>3 899 473</span>
- <strong class="dt-total">4 585 194</strong>
-</li>
-<li class="dt-row">
+<li class="dt-row" data-pos="7" data-sound="9" data-total="5582684" data-audio="2301576">
  <span class="dt-rank">7</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2Bo0NIXm0NCSLCEJeqvMKT">Поділ</a><small>melos</small></span>
- <span class="dt-sp"><small>Spotify </small>596 247</span>
- <span class="dt-yt"><small>YouTube Music </small>2 602 307</span>
+ <span class="dt-track">Дама при грошах<small><strong>PANI BABLOVSKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0lLEIktROBGHW5g4XgHPu5" aria-label="Spotify · 316 719">316 719</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=kLsfdft1Heo" aria-label="YouTube Music · 1 984 857">1 984 857</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=LJSHYFVq2n4" aria-label="Кліп · 3 281 108">3 281 108</a></span>
+ <strong class="dt-total">5 582 684</strong>
+</li>
+<li class="dt-row" data-pos="8" data-sound="7" data-total="3198554" data-audio="3198554">
+ <span class="dt-rank">8</span>
+ <span class="dt-track">Поділ<small><strong>melos</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2Bo0NIXm0NCSLCEJeqvMKT" aria-label="Spotify · 596 247">596 247</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=FZOm_hYZCfw" aria-label="YouTube Music · 2 602 307">2 602 307</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">3 198 554</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">8</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2HhzDPrdIDG9TFvUhe4y4K">ТИПУ ПАРА</a><small>NOTNA</small></span>
- <span class="dt-sp"><small>Spotify </small>607 528</span>
- <span class="dt-yt"><small>YouTube Music </small>2 310 658</span>
+<li class="dt-row" data-pos="9" data-sound="8" data-total="2918186" data-audio="2918186">
+ <span class="dt-rank">9</span>
+ <span class="dt-track">ТИПУ ПАРА<small><strong>NOTNA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2HhzDPrdIDG9TFvUhe4y4K" aria-label="Spotify · 607 528">607 528</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=2JM9_u4zCoo" aria-label="YouTube Music · 2 310 658">2 310 658</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">2 918 186</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">9</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0lLEIktROBGHW5g4XgHPu5">Дама при грошах</a><small>PANI BABLOVSKA</small></span>
- <span class="dt-sp"><small>Spotify </small>316 719</span>
- <span class="dt-yt"><small>YouTube Music </small>1 984 857</span>
- <strong class="dt-total">2 301 576</strong>
-</li>
-<li class="dt-row">
+<li class="dt-row" data-pos="10" data-sound="10" data-total="2108336" data-audio="2108336">
  <span class="dt-rank">10</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2z4sRGK0ng0Q3KdNcVRnRn">На коні</a><small>MOTANA</small></span>
- <span class="dt-sp"><small>Spotify </small>507 213</span>
- <span class="dt-yt"><small>YouTube Music </small>1 601 123</span>
+ <span class="dt-track">На коні<small><strong>MOTANA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2z4sRGK0ng0Q3KdNcVRnRn" aria-label="Spotify · 507 213">507 213</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=IvLxTJE3wXo" aria-label="YouTube Music · 1 601 123">1 601 123</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">2 108 336</strong>
 </li>
-<li class="dt-row">
+<li class="dt-row" data-pos="11" data-sound="11" data-total="1714244" data-audio="1714244">
  <span class="dt-rank">11</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1HS6C1dTm4prv2BwmWKrvQ">Красива</a><small>PANI BABLOVSKA</small></span>
- <span class="dt-sp"><small>Spotify </small>52 571</span>
- <span class="dt-yt"><small>YouTube Music </small>1 661 673</span>
+ <span class="dt-track">Красива<small><strong>PANI BABLOVSKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1HS6C1dTm4prv2BwmWKrvQ" aria-label="Spotify · 52 571">52 571</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=bDCVGlOFDLU" aria-label="YouTube Music · 1 661 673">1 661 673</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">1 714 244</strong>
 </li>
-<li class="dt-row">
+<li class="dt-row" data-pos="12" data-sound="12" data-total="1196641" data-audio="1196641">
  <span class="dt-rank">12</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0RhNYKyoqwVfBZPmlyXAWk">Давай ще раз</a><small>Lora</small></span>
- <span class="dt-sp"><small>Spotify </small>249 627</span>
- <span class="dt-yt"><small>YouTube Music </small>947 014</span>
+ <span class="dt-track">Давай ще раз<small><strong>Lora</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0RhNYKyoqwVfBZPmlyXAWk" aria-label="Spotify · 249 627">249 627</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=aTez86hyA14" aria-label="YouTube Music · 947 014">947 014</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">1 196 641</strong>
 </li>
-<li class="dt-row">
+<li class="dt-row" data-pos="13" data-sound="17" data-total="803672" data-audio="431911">
  <span class="dt-rank">13</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0PRbHBx9q2X3Ts13kMrGq6">Цілуй мене</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
- <span class="dt-sp"><small>Spotify </small>182 374</span>
- <span class="dt-yt"><small>YouTube Music </small>453 313</span>
+ <span class="dt-track">Lady on the Beach<small><strong>PANI BABLOVSKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0QGaABkrxCDdnNy4jB54nj" aria-label="Spotify · 104 798">104 798</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=3Uqcd0BLP5w" aria-label="YouTube Music · 327 113">327 113</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=n9rAtEwE9Cw" aria-label="Кліп · 371 761">371 761</a></span>
+ <strong class="dt-total">803 672</strong>
+</li>
+<li class="dt-row" data-pos="14" data-sound="43" data-total="746243" data-audio="112239">
+ <span class="dt-rank">14</span>
+ <span class="dt-track">Не на часі!<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1j0ofjaiGVm5FlNpOp73FL" aria-label="Spotify · 23 883">23 883</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=QvueIgh6JEs" aria-label="YouTube Music · 88 356">88 356</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=22xwUQO-RiI" aria-label="Кліп · 634 004">634 004</a></span>
+ <strong class="dt-total">746 243</strong>
+</li>
+<li class="dt-row" data-pos="15" data-sound="14" data-total="712908" data-audio="593092">
+ <span class="dt-rank">15</span>
+ <span class="dt-track">НЕ колискова<small><strong>Еріка Колесніченко</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4yjmd0IJ602UcilU3SctXX" aria-label="Spotify · 385 557">385 557</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=1iAWNjTlKLU" aria-label="YouTube Music · 207 535">207 535</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=fW5bBXyp3CE" aria-label="Кліп · 119 816">119 816</a></span>
+ <strong class="dt-total">712 908</strong>
+</li>
+<li class="dt-row" data-pos="16" data-sound="2156" data-total="653131" data-audio="19">
+ <span class="dt-rank">16</span>
+ <span class="dt-track">За тобою<small><strong>Marta Danylko</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=c8zIJjamvuo" aria-label="YouTube Music · 19">19</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=LnoQfhScudA" aria-label="Кліп · 653 112">653 112</a></span>
+ <strong class="dt-total">653 131</strong>
+</li>
+<li class="dt-row" data-pos="17" data-sound="13" data-total="635687" data-audio="635687">
+ <span class="dt-rank">17</span>
+ <span class="dt-track">Цілуй мене<small><strong>LIYAA і LESAN</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0PRbHBx9q2X3Ts13kMrGq6" aria-label="Spotify · 182 374">182 374</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Yci78t_ntAw" aria-label="YouTube Music · 453 313">453 313</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">635 687</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">14</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4yjmd0IJ602UcilU3SctXX">НЕ колискова</a><small>Еріка Колесніченко, Суспільне Євробачення</small></span>
- <span class="dt-sp"><small>Spotify </small>385 557</span>
- <span class="dt-yt"><small>YouTube Music </small>207 535</span>
- <strong class="dt-total">593 092</strong>
-</li>
-<li class="dt-row">
- <span class="dt-rank">15</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4vFgtxajcdEkMzbCP2tIPW">Загадав</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
- <span class="dt-sp"><small>Spotify </small>142 357</span>
- <span class="dt-yt"><small>YouTube Music </small>432 706</span>
+<li class="dt-row" data-pos="18" data-sound="15" data-total="575063" data-audio="575063">
+ <span class="dt-rank">18</span>
+ <span class="dt-track">Загадав<small><strong>LIYAA і LESAN</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4vFgtxajcdEkMzbCP2tIPW" aria-label="Spotify · 142 357">142 357</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=kHxSgDYtLKw" aria-label="YouTube Music · 432 706">432 706</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">575 063</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">16</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6IosNyoHgcY1rZKChzFMst">Пальці на вустах</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
- <span class="dt-sp"><small>Spotify </small>145 160</span>
- <span class="dt-yt"><small>YouTube Music </small>389 407</span>
+<li class="dt-row" data-pos="19" data-sound="272" data-total="571969" data-audio="6406">
+ <span class="dt-rank">19</span>
+ <span class="dt-track">Гоп-стоп<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=gyD_gMfSdoo" aria-label="YouTube Music · 6 406">6 406</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=1tDy7T9NJN8" aria-label="Кліп · 565 563">565 563</a></span>
+ <strong class="dt-total">571 969</strong>
+</li>
+<li class="dt-row" data-pos="20" data-sound="16" data-total="534567" data-audio="534567">
+ <span class="dt-rank">20</span>
+ <span class="dt-track">Пальці на вустах<small><strong>LIYAA і LESAN</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6IosNyoHgcY1rZKChzFMst" aria-label="Spotify · 145 160">145 160</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Bozy8VRm-qo" aria-label="YouTube Music · 389 407">389 407</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">534 567</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">17</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0QGaABkrxCDdnNy4jB54nj">Lady on the Beach</a><small>PANI BABLOVSKA</small></span>
- <span class="dt-sp"><small>Spotify </small>104 798</span>
- <span class="dt-yt"><small>YouTube Music </small>327 113</span>
- <strong class="dt-total">431 911</strong>
-</li>
-<li class="dt-row">
- <span class="dt-rank">18</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/185GKaFjIZIXWLitbCKAce">Hero_in - FZ edition</a><small>LIYAA і LESAN, Фабрика Зірок</small></span>
- <span class="dt-sp"><small>Spotify </small>66 872</span>
- <span class="dt-yt"><small>YouTube Music </small>314 924</span>
+<li class="dt-row" data-pos="21" data-sound="18" data-total="381796" data-audio="381796">
+ <span class="dt-rank">21</span>
+ <span class="dt-track">Hero_in - FZ edition<small><strong>LIYAA і LESAN</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/185GKaFjIZIXWLitbCKAce" aria-label="Spotify · 66 872">66 872</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=iKmaVvumAX0" aria-label="YouTube Music · 314 924">314 924</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">381 796</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">19</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7klO31bHORfXXsjXyaFtZc">Покоління Д</a><small>Криза Середнього Віку</small></span>
- <span class="dt-sp"><small>Spotify </small>56 033</span>
- <span class="dt-yt"><small>YouTube Music </small>321 088</span>
+<li class="dt-row" data-pos="22" data-sound="19" data-total="377121" data-audio="377121">
+ <span class="dt-rank">22</span>
+ <span class="dt-track">Покоління Д<small><strong>Криза Середнього Віку</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7klO31bHORfXXsjXyaFtZc" aria-label="Spotify · 56 033">56 033</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=2hguSEnv9Ng" aria-label="YouTube Music · 321 088">321 088</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">377 121</strong>
 </li>
-<li class="dt-row">
- <span class="dt-rank">20</span>
- <span class="dt-track"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/50cwR89rsvkf9VDyRZJnru">Гралися в любов</a><small>Lora</small></span>
- <span class="dt-sp"><small>Spotify </small>66 340</span>
- <span class="dt-yt"><small>YouTube Music </small>304 387</span>
+<li class="dt-row" data-pos="23" data-sound="20" data-total="370727" data-audio="370727">
+ <span class="dt-rank">23</span>
+ <span class="dt-track">Гралися в любов<small><strong>Lora</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/50cwR89rsvkf9VDyRZJnru" aria-label="Spotify · 66 340">66 340</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=YX-YknVlVjY" aria-label="YouTube Music · 304 387">304 387</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
  <strong class="dt-total">370 727</strong>
+</li>
+<li class="dt-row" data-pos="24" data-sound="21" data-total="295609" data-audio="295609">
+ <span class="dt-rank">24</span>
+ <span class="dt-track">Bazar<small><strong>Vambra</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6dgOtrcSUU9TdsLxiY8Pwt" aria-label="Spotify · 69 352">69 352</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=mlw5TEKFeHA" aria-label="YouTube Music · 226 257">226 257</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">295 609</strong>
+</li>
+<li class="dt-row" data-pos="25" data-sound="32" data-total="273965" data-audio="150273">
+ <span class="dt-rank">25</span>
+ <span class="dt-track">Твій пацієнт<small><strong>EMD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/32p7w8FbVCkv1PzDpPgUSK" aria-label="Spotify · 35 024">35 024</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=MRbrG9gsymQ" aria-label="YouTube Music · 115 249">115 249</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=41h2ds5CAwg" aria-label="Кліп · 123 692">123 692</a></span>
+ <strong class="dt-total">273 965</strong>
+</li>
+<li class="dt-row" data-pos="26" data-sound="22" data-total="247568" data-audio="247568">
+ <span class="dt-rank">26</span>
+ <span class="dt-track">На колінах<small><strong>Anna Simon</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5byZLysvtE2ZAfseMqJSPs" aria-label="Spotify · 88 028">88 028</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=DkS-s2AhOJo" aria-label="YouTube Music · 159 540">159 540</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">247 568</strong>
+</li>
+<li class="dt-row" data-pos="27" data-sound="23" data-total="236622" data-audio="220435">
+ <span class="dt-rank">27</span>
+ <span class="dt-track">На Буковелі ми уху єлі<small><strong>PETROVYCH</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3TwTS7G8iYUp9TM60du3PN" aria-label="Spotify · 21 400">21 400</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=_D7pxE_IsaE" aria-label="YouTube Music · 199 035">199 035</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=saFIBHYBta0" aria-label="Кліп · 16 187">16 187</a></span>
+ <strong class="dt-total">236 622</strong>
+</li>
+<li class="dt-row" data-pos="28" data-sound="30" data-total="224352" data-audio="151633">
+ <span class="dt-rank">28</span>
+ <span class="dt-track">Дружимо<small>BAKALOVA, Шеловець, TRIPLOVE, <strong>Hits' Factory</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/09X9RWA6YHoWEddGbMYaZf" aria-label="Spotify · 57 520">57 520</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=jKkFNytHO-0" aria-label="YouTube Music · 94 113">94 113</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=S19l4s22TbI" aria-label="Кліп · 72 719">72 719</a></span>
+ <strong class="dt-total">224 352</strong>
+</li>
+<li class="dt-row" data-pos="29" data-sound="24" data-total="211916" data-audio="211916">
+ <span class="dt-rank">29</span>
+ <span class="dt-track">Korni<small><strong>Vambra</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2DS7OifsQPnGQmrnFqWCqr" aria-label="Spotify · 126 831">126 831</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=SGUPRZ_dWiQ" aria-label="YouTube Music · 85 085">85 085</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">211 916</strong>
+</li>
+<li class="dt-row" data-pos="30" data-sound="25" data-total="204152" data-audio="204152">
+ <span class="dt-rank">30</span>
+ <span class="dt-track">Хочу<small><strong>PANI BABLOVSKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5qdkrwdvUICiv2S8Rkbb5E" aria-label="Spotify · 27 964">27 964</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=6xuUI8S2buw" aria-label="YouTube Music · 176 188">176 188</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">204 152</strong>
+</li>
+<li class="dt-row" data-pos="31" data-sound="26" data-total="195177" data-audio="195177">
+ <span class="dt-rank">31</span>
+ <span class="dt-track">Мені наснилось<small><strong>xstatty</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2HcnzzqrVSzR8SAay24Cd3" aria-label="Spotify · 73 987">73 987</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=ev3mPC23fVY" aria-label="YouTube Music · 121 190">121 190</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">195 177</strong>
+</li>
+<li class="dt-row" data-pos="32" data-sound="27" data-total="182200" data-audio="182200">
+ <span class="dt-rank">32</span>
+ <span class="dt-track">Твоя людина<small><strong>Alin</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4fuHz4Z9NQusqvms4fxuqp" aria-label="Spotify · 22 651">22 651</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=aN6zBy4VtFQ" aria-label="YouTube Music · 159 549">159 549</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">182 200</strong>
+</li>
+<li class="dt-row" data-pos="33" data-sound="28" data-total="166167" data-audio="166167">
+ <span class="dt-rank">33</span>
+ <span class="dt-track">Знай<small><strong>xstatty</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5091mtgTDDrQckq2PSQ9ym" aria-label="Spotify · 41 338">41 338</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=UJ_xmr38jTk" aria-label="YouTube Music · 124 829">124 829</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">166 167</strong>
+</li>
+<li class="dt-row" data-pos="34" data-sound="29" data-total="161095" data-audio="161095">
+ <span class="dt-rank">34</span>
+ <span class="dt-track">VODOYU<small><strong>melos</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/75cebwSCutCzdzktVWMkaW" aria-label="Spotify · 31 854">31 854</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=JvecGlh5hmw" aria-label="YouTube Music · 129 241">129 241</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">161 095</strong>
+</li>
+<li class="dt-row" data-pos="35" data-sound="31" data-total="151353" data-audio="151353">
+ <span class="dt-rank">35</span>
+ <span class="dt-track">СЕЛО<small><strong>LARYSA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4xtO81NUzMGnhessJ28cRq" aria-label="Spotify · 46 743">46 743</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=bmBRGjHm--o" aria-label="YouTube Music · 104 610">104 610</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">151 353</strong>
+</li>
+<li class="dt-row" data-pos="36" data-sound="47" data-total="151084" data-audio="101053">
+ <span class="dt-rank">36</span>
+ <span class="dt-track">Крила<small><strong>Анастасія Пошедіна</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5KdqQJYhdDfSkXnOUmMs4f" aria-label="Spotify · 30 769">30 769</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=-KP5hVyaWlc" aria-label="YouTube Music · 70 284">70 284</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=OMkK1mxa1y4" aria-label="Кліп · 50 031">50 031</a></span>
+ <strong class="dt-total">151 084</strong>
+</li>
+<li class="dt-row" data-pos="37" data-sound="63" data-total="145119" data-audio="72184">
+ <span class="dt-rank">37</span>
+ <span class="dt-track">Сенси<small>ALESSON, <strong>YASENSOVA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3M0wgYbRVAOJmX4l1oL4xx" aria-label="Spotify · 3 334">3 334</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Le3Dr7DvtVo" aria-label="YouTube Music · 68 850">68 850</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Ad5CndW4nBk" aria-label="Кліп · 72 935">72 935</a></span>
+ <strong class="dt-total">145 119</strong>
+</li>
+<li class="dt-row" data-pos="38" data-sound="33" data-total="144617" data-audio="144617">
+ <span class="dt-rank">38</span>
+ <span class="dt-track">Who am I<small><strong>Злата Солоненко</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5SpSFb00cIYvrW6nNYzI1I" aria-label="Spotify · 72 787">72 787</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=lD-Pufhnsx0" aria-label="YouTube Music · 71 830">71 830</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">144 617</strong>
+</li>
+<li class="dt-row" data-pos="39" data-sound="34" data-total="142289" data-audio="142289">
+ <span class="dt-rank">39</span>
+ <span class="dt-track">На різних берегах<small>AVIATOR, <strong>IGOR POTIOMKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2Le9VOuZEtpWZXUpKj5WAT" aria-label="Spotify · 13 823">13 823</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=0lI8afanERw" aria-label="YouTube Music · 128 466">128 466</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">142 289</strong>
+</li>
+<li class="dt-row" data-pos="40" data-sound="35" data-total="141956" data-audio="141956">
+ <span class="dt-rank">40</span>
+ <span class="dt-track">Скарги<small><strong>EMD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4RGGvDKVhttRTtK22SFUl0" aria-label="Spotify · 68 906">68 906</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=msVlkdja2XY" aria-label="YouTube Music · 73 050">73 050</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">141 956</strong>
+</li>
+<li class="dt-row" data-pos="41" data-sound="36" data-total="139563" data-audio="139563">
+ <span class="dt-rank">41</span>
+ <span class="dt-track">ДОТИКИ<small><strong>STANS</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6MNNEObFqFfrxfwfXNm81S" aria-label="Spotify · 64 572">64 572</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Vhf34Zg9EqI" aria-label="YouTube Music · 74 991">74 991</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">139 563</strong>
+</li>
+<li class="dt-row" data-pos="42" data-sound="41" data-total="133129" data-audio="128490">
+ <span class="dt-rank">42</span>
+ <span class="dt-track">Залиш<small><strong>RELOUD</strong>, BRYKULETS</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/67FDfGfgr23tgT9qMenh5h" aria-label="Spotify · 44 202">44 202</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Z4Ew4pjV2_8" aria-label="YouTube Music · 84 288">84 288</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=mA1xNdXez4I" aria-label="Кліп · 4 639">4 639</a></span>
+ <strong class="dt-total">133 129</strong>
+</li>
+<li class="dt-row" data-pos="43" data-sound="37" data-total="132977" data-audio="132977">
+ <span class="dt-rank">43</span>
+ <span class="dt-track">Pasma<small><strong>Anton Kukri</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/39mkIFlpSSZLVhXtRjWNJy" aria-label="Spotify · 94 613">94 613</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=0eEWuzXin5c" aria-label="YouTube Music · 38 364">38 364</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">132 977</strong>
+</li>
+<li class="dt-row" data-pos="44" data-sound="38" data-total="132932" data-audio="132932">
+ <span class="dt-rank">44</span>
+ <span class="dt-track">Засинай<small><strong>DAVYD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3BuZjvMBbvz8sf7HUiXHOo" aria-label="Spotify · 23 659">23 659</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=iyajnzdINXM" aria-label="YouTube Music · 109 273">109 273</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">132 932</strong>
+</li>
+<li class="dt-row" data-pos="45" data-sound="216" data-total="132039" data-audio="9594">
+ <span class="dt-rank">45</span>
+ <span class="dt-track">Розфарбуй<small><strong>Yulana</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4lqmSNhvh0YlrPWqrBNKsw" aria-label="Spotify · 7 107">7 107</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=_Rn9ND7u40c" aria-label="YouTube Music · 2 487">2 487</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4Rr1MFnytT0" aria-label="Кліп · 122 445">122 445</a></span>
+ <strong class="dt-total">132 039</strong>
+</li>
+<li class="dt-row" data-pos="46" data-sound="88" data-total="130992" data-audio="37051">
+ <span class="dt-rank">46</span>
+ <span class="dt-track">Дай мені піти<small><strong>O`Kitty</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6yeUHVQvT2neEikyuIgjWV" aria-label="Spotify · 15 152">15 152</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=Wa6urIbnNw4" aria-label="YouTube Music · 21 899">21 899</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=AaH9kUjn2H4" aria-label="Кліп · 93 941">93 941</a></span>
+ <strong class="dt-total">130 992</strong>
+</li>
+<li class="dt-row" data-pos="47" data-sound="39" data-total="130345" data-audio="130345">
+ <span class="dt-rank">47</span>
+ <span class="dt-track">Ніченька<small><strong>MOTANA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6UoPy7AQzK9Po8ALp51yRd" aria-label="Spotify · 6 133">6 133</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=yEFm3egw3Ik" aria-label="YouTube Music · 124 212">124 212</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">130 345</strong>
+</li>
+<li class="dt-row" data-pos="48" data-sound="40" data-total="129711" data-audio="129711">
+ <span class="dt-rank">48</span>
+ <span class="dt-track">Ой казала<small><strong>melos</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6wJggguJU2MwU2Yzu9V25i" aria-label="Spotify · 23 939">23 939</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=wTRNiBFFM-k" aria-label="YouTube Music · 105 772">105 772</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">129 711</strong>
+</li>
+<li class="dt-row" data-pos="49" data-sound="183" data-total="128823" data-audio="12447">
+ <span class="dt-rank">49</span>
+ <span class="dt-track">Дівчина вогонь<small><strong>Yulana</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6AqJGOw5TMhE8TokZAtpKS" aria-label="Spotify · 8 104">8 104</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=OWbo5yDaec0" aria-label="YouTube Music · 4 343">4 343</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=1Vxfrellbcw" aria-label="Кліп · 116 376">116 376</a></span>
+ <strong class="dt-total">128 823</strong>
+</li>
+<li class="dt-row" data-pos="50" data-sound="196" data-total="124008" data-audio="11405">
+ <span class="dt-rank">50</span>
+ <span class="dt-track">Хто ще як наш Господь - Acoustic<small><strong>SALT WORSHIP</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=ZmjFp9DOYHU" aria-label="YouTube Music · 11 405">11 405</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_ixIfADBtWs" aria-label="Кліп · 112 603">112 603</a></span>
+ <strong class="dt-total">124 008</strong>
+</li>
+<li class="dt-row" data-pos="51" data-sound="42" data-total="113092" data-audio="113092">
+ <span class="dt-rank">51</span>
+ <span class="dt-track">Адам і Єва<small><strong>Kóvtun</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4fTW8sCODeuVu5qwLK2hlL" aria-label="Spotify · 20 656">20 656</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=oW71KvSv-E8" aria-label="YouTube Music · 92 436">92 436</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">113 092</strong>
+</li>
+<li class="dt-row" data-pos="52" data-sound="44" data-total="111276" data-audio="111276">
+ <span class="dt-rank">52</span>
+ <span class="dt-track">Дівчина з села<small><strong>TARASYA</strong>, ДРІТА, alyona alyona, Трійка</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2F9dVMctpqhCfdzWTVFpGn" aria-label="Spotify · 50 207">50 207</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=vvTcqVT3TnI" aria-label="YouTube Music · 61 069">61 069</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">111 276</strong>
+</li>
+<li class="dt-row" data-pos="53" data-sound="45" data-total="111250" data-audio="111250">
+ <span class="dt-rank">53</span>
+ <span class="dt-track">Номер Один<small><strong>KARAZHEY</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5KZ7Do68gbSL0ab5S8267L" aria-label="Spotify · 101 261">101 261</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=s-3rmGI8xdA" aria-label="YouTube Music · 9 989">9 989</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">111 250</strong>
+</li>
+<li class="dt-row" data-pos="54" data-sound="91" data-total="109924" data-audio="35960">
+ <span class="dt-rank">54</span>
+ <span class="dt-track">Обираю<small><strong>STEFANI</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/74Q1NwbUfviJ4y9VNtIs2A" aria-label="Spotify · 26 082">26 082</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=BDLPRwvpNog" aria-label="YouTube Music · 9 878">9 878</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=dsIE0hVH1Ho" aria-label="Кліп · 73 964">73 964</a></span>
+ <strong class="dt-total">109 924</strong>
+</li>
+<li class="dt-row" data-pos="55" data-sound="66" data-total="108001" data-audio="65741">
+ <span class="dt-rank">55</span>
+ <span class="dt-track">Між нами<small><strong>KSENIYA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=AuvFXgaWkww" aria-label="YouTube Music · 65 741">65 741</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=aA3CAW89mbY" aria-label="Кліп · 42 260">42 260</a></span>
+ <strong class="dt-total">108 001</strong>
+</li>
+<li class="dt-row" data-pos="56" data-sound="46" data-total="107842" data-audio="107842">
+ <span class="dt-rank">56</span>
+ <span class="dt-track">Нарк*<small><strong>Censura</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5MWMpatoHfyrw4CjN49TWd" aria-label="Spotify · 16 204">16 204</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=nJzsmljyQ0A" aria-label="YouTube Music · 91 638">91 638</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">107 842</strong>
+</li>
+<li class="dt-row" data-pos="57" data-sound="48" data-total="100592" data-audio="100592">
+ <span class="dt-rank">57</span>
+ <span class="dt-track">СБУ (Song 2)<small><strong>Петрик Піхвоід</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5xM730BAu4FZnhi9YBGpK3" aria-label="Spotify · 19 456">19 456</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=9-z8GRv9xA0" aria-label="YouTube Music · 81 136">81 136</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">100 592</strong>
+</li>
+<li class="dt-row" data-pos="58" data-sound="69" data-total="99739" data-audio="59197">
+ <span class="dt-rank">58</span>
+ <span class="dt-track">МИ УДВОХ<small><strong>STEFANI</strong>, TULBA</small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=wAsgytcFekE" aria-label="YouTube Music · 59 197">59 197</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=slbMlFqORRs" aria-label="Кліп · 40 542">40 542</a></span>
+ <strong class="dt-total">99 739</strong>
+</li>
+<li class="dt-row" data-pos="59" data-sound="49" data-total="97479" data-audio="97479">
+ <span class="dt-rank">59</span>
+ <span class="dt-track">scorn - slowed<small>snxff, <strong>deofix</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3N7BoRjbaahryhBcRQfhFI" aria-label="Spotify · 65 359">65 359</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=BTcB36EgUtg" aria-label="YouTube Music · 32 120">32 120</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">97 479</strong>
+</li>
+<li class="dt-row" data-pos="60" data-sound="50" data-total="97258" data-audio="97258">
+ <span class="dt-rank">60</span>
+ <span class="dt-track">10 (Час...)<small><strong>Kateryna Huliuk</strong>, The Budchuk</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6hlONft3272cgCxJg3r5Re" aria-label="Spotify · 22 700">22 700</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=x_oKkNTHvWQ" aria-label="YouTube Music · 74 558">74 558</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">97 258</strong>
+</li>
+<li class="dt-row" data-pos="61" data-sound="179" data-total="93721" data-audio="12919">
+ <span class="dt-rank">61</span>
+ <span class="dt-track">Божевільні<small><strong>O`Kitty</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/52ld1JM1Fn2mwPNBSMMoTS" aria-label="Spotify · 7 822">7 822</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=mszKVBlzEpY" aria-label="YouTube Music · 5 097">5 097</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ZL0Czf8ZbUI" aria-label="Кліп · 80 802">80 802</a></span>
+ <strong class="dt-total">93 721</strong>
+</li>
+<li class="dt-row" data-pos="62" data-sound="74" data-total="92114" data-audio="57228">
+ <span class="dt-rank">62</span>
+ <span class="dt-track">Дно<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4i5VyHT26YixcVGDca5Xg7" aria-label="Spotify · 11 490">11 490</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=lNdCEnkqQGE" aria-label="YouTube Music · 45 738">45 738</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=aPOELbWoxMA" aria-label="Кліп · 34 886">34 886</a></span>
+ <strong class="dt-total">92 114</strong>
+</li>
+<li class="dt-row" data-pos="63" data-sound="55" data-total="90713" data-audio="82855">
+ <span class="dt-rank">63</span>
+ <span class="dt-track">Забирай<small><strong>KARAZHEY</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4LwBqojKwQEMn7N2RhScp5" aria-label="Spotify · 80 993">80 993</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=GINdEkfS1vw" aria-label="YouTube Music · 1 862">1 862</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=fveN24Upf0U" aria-label="Кліп · 7 858">7 858</a></span>
+ <strong class="dt-total">90 713</strong>
+</li>
+<li class="dt-row" data-pos="64" data-sound="51" data-total="90454" data-audio="90454">
+ <span class="dt-rank">64</span>
+ <span class="dt-track">Коси<small><strong>Anna Simon</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5hzCkr8iDdbwwd7ke4VYS1" aria-label="Spotify · 40 110">40 110</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=DBEbsDX29Ro" aria-label="YouTube Music · 50 344">50 344</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">90 454</strong>
+</li>
+<li class="dt-row" data-pos="65" data-sound="52" data-total="89418" data-audio="89418">
+ <span class="dt-rank">65</span>
+ <span class="dt-track">Залежність<small><strong>EMD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0vsum7EJ7iG4pRaTqQXmp6" aria-label="Spotify · 8 861">8 861</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=AbYFvFJhHnU" aria-label="YouTube Music · 80 557">80 557</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">89 418</strong>
+</li>
+<li class="dt-row" data-pos="66" data-sound="85" data-total="87168" data-audio="40845">
+ <span class="dt-rank">66</span>
+ <span class="dt-track">Dracula<small><strong>IVANNA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5cYp8ptJrskc1hCRqPrldQ" aria-label="Spotify · 25 415">25 415</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=05rYXbHeZvw" aria-label="YouTube Music · 15 430">15 430</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=w0B1kRpaoo8" aria-label="Кліп · 46 323">46 323</a></span>
+ <strong class="dt-total">87 168</strong>
+</li>
+<li class="dt-row" data-pos="67" data-sound="53" data-total="86542" data-audio="86542">
+ <span class="dt-rank">67</span>
+ <span class="dt-track">Прощання слов'Янки<small><strong>гурт Ретро</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4ujGDBy4Qf3CziFxydWNCy" aria-label="Spotify · 6 348">6 348</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=GJoax5m3IBo" aria-label="YouTube Music · 80 194">80 194</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">86 542</strong>
+</li>
+<li class="dt-row" data-pos="68" data-sound="54" data-total="84276" data-audio="84276">
+ <span class="dt-rank">68</span>
+ <span class="dt-track">це ти<small><strong>nikki</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5HgRtJ5fWioJvhXsI5Lqg5" aria-label="Spotify · 84 276">84 276</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><span class="dt-empty">—</span></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">84 276</strong>
+</li>
+<li class="dt-row" data-pos="69" data-sound="56" data-total="82061" data-audio="82061">
+ <span class="dt-rank">69</span>
+ <span class="dt-track">emptiness<small><strong>sxmewhere.</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/16WJ8bcjVdnSgDF54NrVbY" aria-label="Spotify · 81 319">81 319</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=OfjJ2mg4HfQ" aria-label="YouTube Music · 742">742</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">82 061</strong>
+</li>
+<li class="dt-row" data-pos="70" data-sound="57" data-total="81873" data-audio="81873">
+ <span class="dt-rank">70</span>
+ <span class="dt-track">Мамо<small><strong>Дмитро Карабет</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3qLqex270Ffvan8xdqnrHo" aria-label="Spotify · 39 363">39 363</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=BqXW5dR1FR0" aria-label="YouTube Music · 42 510">42 510</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">81 873</strong>
+</li>
+<li class="dt-row" data-pos="71" data-sound="58" data-total="81500" data-audio="81500">
+ <span class="dt-rank">71</span>
+ <span class="dt-track">DON'T STOP<small><strong>KARAZHEY</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7Az8SzaEg04PMdBYJMOoga" aria-label="Spotify · 81 277">81 277</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=fLRHsrgdzCk" aria-label="YouTube Music · 223">223</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">81 500</strong>
+</li>
+<li class="dt-row" data-pos="72" data-sound="59" data-total="77249" data-audio="77249">
+ <span class="dt-rank">72</span>
+ <span class="dt-track">arctic lights - slowed<small><strong>sxmewhere.</strong>, ayotwin</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1u2BEKfpWVQeqCPLo707HW" aria-label="Spotify · 77 090">77 090</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=pSKRLBAitSE" aria-label="YouTube Music · 159">159</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">77 249</strong>
+</li>
+<li class="dt-row" data-pos="73" data-sound="60" data-total="76281" data-audio="76281">
+ <span class="dt-rank">73</span>
+ <span class="dt-track">П'яна вишня<small><strong>KILIGIN</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/06jtPByRSsKCRnu0OLFmk0" aria-label="Spotify · 23 170">23 170</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=7lIzEpLo5h0" aria-label="YouTube Music · 53 111">53 111</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">76 281</strong>
+</li>
+<li class="dt-row" data-pos="74" data-sound="61" data-total="75790" data-audio="75790">
+ <span class="dt-rank">74</span>
+ <span class="dt-track">на хмарному сховищі<small><strong>hidden plane</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6mcxE0m7VrnBk7y1RFVN3U" aria-label="Spotify · 75 639">75 639</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=fYyqcGBTDFw" aria-label="YouTube Music · 151">151</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">75 790</strong>
+</li>
+<li class="dt-row" data-pos="75" data-sound="65" data-total="73789" data-audio="71545">
+ <span class="dt-rank">75</span>
+ <span class="dt-track">CHANEL<small><strong>KARAZHEY</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4rwfBCQqy1HEi9ZH7FmxTj" aria-label="Spotify · 70 150">70 150</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=2Ap7ivRWOrs" aria-label="YouTube Music · 1 395">1 395</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zBjXWQHSFPE" aria-label="Кліп · 2 244">2 244</a></span>
+ <strong class="dt-total">73 789</strong>
+</li>
+<li class="dt-row" data-pos="76" data-sound="80" data-total="72810" data-audio="47092">
+ <span class="dt-rank">76</span>
+ <span class="dt-track">Апероль шприц<small><strong>EMD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2wrJKf0j8rfUnNYk0tnzJz" aria-label="Spotify · 4 546">4 546</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=rlQj03pqJAw" aria-label="YouTube Music · 42 546">42 546</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ATyLLHaf4YA" aria-label="Кліп · 25 718">25 718</a></span>
+ <strong class="dt-total">72 810</strong>
+</li>
+<li class="dt-row" data-pos="77" data-sound="140" data-total="72655" data-audio="21806">
+ <span class="dt-rank">77</span>
+ <span class="dt-track">ПРОСЕККО<small><strong>STEFANI</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/7200HmJJ6rLl8iuK4y5Ngr" aria-label="Spotify · 15 880">15 880</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=c5jUAHpT0Qo" aria-label="YouTube Music · 5 926">5 926</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=k5uU88dxtts" aria-label="Кліп · 50 849">50 849</a></span>
+ <strong class="dt-total">72 655</strong>
+</li>
+<li class="dt-row" data-pos="78" data-sound="62" data-total="72230" data-audio="72230">
+ <span class="dt-rank">78</span>
+ <span class="dt-track">РАЗОМ НЕ БАГАТО<small>BAK$, Ramiro, <strong>2ПО|МАЙКУ</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4fktCeyogceK1zaz5Md7v3" aria-label="Spotify · 2 003">2 003</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=mOFq7L-_EjU" aria-label="YouTube Music · 70 227">70 227</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">72 230</strong>
+</li>
+<li class="dt-row" data-pos="79" data-sound="64" data-total="71596" data-audio="71596">
+ <span class="dt-rank">79</span>
+ <span class="dt-track">Дай волі<small><strong>Lora</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/60jBsQKjScdAGhcAKkyRri" aria-label="Spotify · 9 201">9 201</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=x7YReB_ylcw" aria-label="YouTube Music · 62 395">62 395</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">71 596</strong>
+</li>
+<li class="dt-row" data-pos="80" data-sound="824" data-total="70896" data-audio="444">
+ <span class="dt-rank">80</span>
+ <span class="dt-track">Сталеві яйця<small><strong>IVAN DRON</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=MQnIBKl-cb4" aria-label="YouTube Music · 444">444</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=imeat8NqVLE" aria-label="Кліп · 70 452">70 452</a></span>
+ <strong class="dt-total">70 896</strong>
+</li>
+<li class="dt-row" data-pos="81" data-sound="154" data-total="70391" data-audio="17699">
+ <span class="dt-rank">81</span>
+ <span class="dt-track">Неземна<small><strong>FROLOV</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6Sa4mm1TYccU7EaC0hP5uv" aria-label="Spotify · 12 491">12 491</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=9qdaKtJl7X0" aria-label="YouTube Music · 5 208">5 208</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4WL3DR6rsVs" aria-label="Кліп · 52 692">52 692</a></span>
+ <strong class="dt-total">70 391</strong>
+</li>
+<li class="dt-row" data-pos="82" data-sound="136" data-total="66893" data-audio="22418">
+ <span class="dt-rank">82</span>
+ <span class="dt-track">Нірвана<small><strong>YASENSOVA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0aCDxL5LeoxRy5QUlCuWGA" aria-label="Spotify · 8 822">8 822</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=vlDw6bllAJA" aria-label="YouTube Music · 13 596">13 596</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=CqXpvdcDcRI" aria-label="Кліп · 44 475">44 475</a></span>
+ <strong class="dt-total">66 893</strong>
+</li>
+<li class="dt-row" data-pos="83" data-sound="110" data-total="63617" data-audio="28206">
+ <span class="dt-rank">83</span>
+ <span class="dt-track">Я не я<small><strong>DAVYD</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3P6CwASAmfkvt1cFAVlX9C" aria-label="Spotify · 4 214">4 214</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=ShP9DBEJtBs" aria-label="YouTube Music · 23 992">23 992</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=H7omuDaV5qM" aria-label="Кліп · 35 411">35 411</a></span>
+ <strong class="dt-total">63 617</strong>
+</li>
+<li class="dt-row" data-pos="84" data-sound="67" data-total="63258" data-audio="63258">
+ <span class="dt-rank">84</span>
+ <span class="dt-track">Додому<small><strong>Ave Gráte</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2Htg4N8EjS0xx2dGhGofq9" aria-label="Spotify · 7 317">7 317</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=XZMUqFdinL0" aria-label="YouTube Music · 55 941">55 941</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">63 258</strong>
+</li>
+<li class="dt-row" data-pos="85" data-sound="906" data-total="62028" data-audio="358">
+ <span class="dt-rank">85</span>
+ <span class="dt-track">Жу-жу Шоу<small><strong>IVAN DRON</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><span class="dt-empty">—</span></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=5rrvga3hEc0" aria-label="YouTube Music · 358">358</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=pOshGG0WwoE" aria-label="Кліп · 61 670">61 670</a></span>
+ <strong class="dt-total">62 028</strong>
+</li>
+<li class="dt-row" data-pos="86" data-sound="89" data-total="60878" data-audio="36553">
+ <span class="dt-rank">86</span>
+ <span class="dt-track">Гори<small><strong>Марко Сердинський</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/1iQbOsYhWrh5UkYIpmg0jG" aria-label="Spotify · 16 402">16 402</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=vOe-4G--bY4" aria-label="YouTube Music · 20 151">20 151</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=CCNn0WUwucI" aria-label="Кліп · 24 325">24 325</a></span>
+ <strong class="dt-total">60 878</strong>
+</li>
+<li class="dt-row" data-pos="87" data-sound="68" data-total="59228" data-audio="59228">
+ <span class="dt-rank">87</span>
+ <span class="dt-track">Манила<small><strong>KARAZHEY</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5KH7kp18AlZYrENpdk4Mm1" aria-label="Spotify · 23 247">23 247</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=J9MpSQiQdJU" aria-label="YouTube Music · 35 981">35 981</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">59 228</strong>
+</li>
+<li class="dt-row" data-pos="88" data-sound="70" data-total="58994" data-audio="58994">
+ <span class="dt-rank">88</span>
+ <span class="dt-track">Bagryane Pole<small><strong>Vambra</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0CsyZ8nlnBhTLMZI5V9eQj" aria-label="Spotify · 14 708">14 708</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=yQTBeRglBuU" aria-label="YouTube Music · 44 286">44 286</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">58 994</strong>
+</li>
+<li class="dt-row" data-pos="89" data-sound="71" data-total="58068" data-audio="58068">
+ <span class="dt-rank">89</span>
+ <span class="dt-track">Лише ти<small><strong>IGOR POTIOMKA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3CcWqkwKqgVywX8QgNzT5l" aria-label="Spotify · 41 647">41 647</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=_mqFrWBVUT8" aria-label="YouTube Music · 16 421">16 421</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">58 068</strong>
+</li>
+<li class="dt-row" data-pos="90" data-sound="72" data-total="57868" data-audio="57868">
+ <span class="dt-rank">90</span>
+ <span class="dt-track">emptiness - Slowed<small><strong>sxmewhere.</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/75w4YI7l1O4ybZF2q2eR9A" aria-label="Spotify · 57 304">57 304</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=pcGtBgQOLzo" aria-label="YouTube Music · 564">564</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">57 868</strong>
+</li>
+<li class="dt-row" data-pos="91" data-sound="73" data-total="57467" data-audio="57467">
+ <span class="dt-rank">91</span>
+ <span class="dt-track">Ne Plach<small><strong>Vambra</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/51X3R7i8f3HVsKBcqk2KRL" aria-label="Spotify · 15 889">15 889</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=9DpJXYUFKbc" aria-label="YouTube Music · 41 578">41 578</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">57 467</strong>
+</li>
+<li class="dt-row" data-pos="92" data-sound="75" data-total="54150" data-audio="54150">
+ <span class="dt-rank">92</span>
+ <span class="dt-track">Заєбало!<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/41ZzekelawwCvnh3Pb9Yah" aria-label="Spotify · 17 165">17 165</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=dpcyPcXat0k" aria-label="YouTube Music · 36 985">36 985</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">54 150</strong>
+</li>
+<li class="dt-row" data-pos="93" data-sound="96" data-total="53733" data-audio="34354">
+ <span class="dt-rank">93</span>
+ <span class="dt-track">Край<small><strong>Notalka xP</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2NCgqHONkXGOmT10PSpQRr" aria-label="Spotify · 22 395">22 395</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=1LV-8oO6bIs" aria-label="YouTube Music · 11 959">11 959</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=BYOXjWyim_E" aria-label="Кліп · 19 379">19 379</a></span>
+ <strong class="dt-total">53 733</strong>
+</li>
+<li class="dt-row" data-pos="94" data-sound="124" data-total="51922" data-audio="25342">
+ <span class="dt-rank">94</span>
+ <span class="dt-track">Мольфариня<small><strong>Notalka xP</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0TLOjXEGx2M42VMeqD3vMw" aria-label="Spotify · 6 348">6 348</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=gGxhZSOElyU" aria-label="YouTube Music · 18 994">18 994</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=p9ATZbf02xw" aria-label="Кліп · 26 580">26 580</a></span>
+ <strong class="dt-total">51 922</strong>
+</li>
+<li class="dt-row" data-pos="95" data-sound="76" data-total="50867" data-audio="50867">
+ <span class="dt-rank">95</span>
+ <span class="dt-track">ролі<small><strong>bye bye july</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3K6K3mCDRZLV6tuPleb0In" aria-label="Spotify · 18 117">18 117</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=BRzdezB57M8" aria-label="YouTube Music · 32 750">32 750</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">50 867</strong>
+</li>
+<li class="dt-row" data-pos="96" data-sound="155" data-total="49393" data-audio="17440">
+ <span class="dt-rank">96</span>
+ <span class="dt-track">Вінницьĸі вечори<small><strong>Між нами</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/51vj5TIkSA20KjVgUfZwvN" aria-label="Spotify · 6 610">6 610</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=71UtlqY6ntI" aria-label="YouTube Music · 10 830">10 830</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=gsEVivuRQls" aria-label="Кліп · 31 953">31 953</a></span>
+ <strong class="dt-total">49 393</strong>
+</li>
+<li class="dt-row" data-pos="97" data-sound="77" data-total="48757" data-audio="48757">
+ <span class="dt-rank">97</span>
+ <span class="dt-track">Не мовчить<small><strong>MÝRO</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/57aeEZ4nH4LMc7XDasSzAL" aria-label="Spotify · 24 753">24 753</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=R6hJ4ATgKrQ" aria-label="YouTube Music · 24 004">24 004</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">48 757</strong>
+</li>
+<li class="dt-row" data-pos="98" data-sound="78" data-total="48147" data-audio="48147">
+ <span class="dt-rank">98</span>
+ <span class="dt-track">Тарілочник<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4SGxjdDKB8md5GqVFu2B1p" aria-label="Spotify · 8 529">8 529</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=GktaYwi-PmI" aria-label="YouTube Music · 39 618">39 618</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">48 147</strong>
+</li>
+<li class="dt-row" data-pos="99" data-sound="79" data-total="47286" data-audio="47286">
+ <span class="dt-rank">99</span>
+ <span class="dt-track">Білі айстри<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2hftP8T6jz2bWeZ7uNnFtx" aria-label="Spotify · 7 908">7 908</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=WbyjZZeFtug" aria-label="YouTube Music · 39 378">39 378</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">47 286</strong>
+</li>
+<li class="dt-row" data-pos="100" data-sound="81" data-total="46697" data-audio="46697">
+ <span class="dt-rank">100</span>
+ <span class="dt-track">Sorry<small><strong>Hartmanova</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6ujIxZ1dtgXruR8r3BPwV0" aria-label="Spotify · 46 684">46 684</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=WnuNEOZQWKE" aria-label="YouTube Music · 13">13</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">46 697</strong>
+</li>
+<li class="dt-row" data-pos="102" data-sound="82" data-total="45097" data-audio="45097" hidden>
+ <span class="dt-rank">102</span>
+ <span class="dt-track">Рухаю<small><strong>MÝRO</strong>, Фабрика Зірок</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6SVjJKholB0OcDDfmI5zkV" aria-label="Spotify · 23 173">23 173</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=oNrL5fTuoMI" aria-label="YouTube Music · 21 924">21 924</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">45 097</strong>
+</li>
+<li class="dt-row" data-pos="103" data-sound="83" data-total="44187" data-audio="43314" hidden>
+ <span class="dt-rank">103</span>
+ <span class="dt-track">Повертайся живим KILLHOUSE<small><strong>Девʼятий</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3lQUjp8XqsRC2gcjijkOer" aria-label="Spotify · 4 478">4 478</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=TlndQsu6wPs" aria-label="YouTube Music · 38 836">38 836</a></span>
+ <span class="dt-clip"><small>Кліп</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=2zA-V5JNktk" aria-label="Кліп · 873">873</a></span>
+ <strong class="dt-total">44 187</strong>
+</li>
+<li class="dt-row" data-pos="105" data-sound="84" data-total="41637" data-audio="41637" hidden>
+ <span class="dt-rank">105</span>
+ <span class="dt-track">Дві сторони<small><strong>ХТОКЛИЧЕ</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/2wEhf27RiMK4GVbXUUfuwA" aria-label="Spotify · 4 853">4 853</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=saQIG9HNP-o" aria-label="YouTube Music · 36 784">36 784</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">41 637</strong>
+</li>
+<li class="dt-row" data-pos="107" data-sound="86" data-total="39054" data-audio="39054" hidden>
+ <span class="dt-rank">107</span>
+ <span class="dt-track">BAD BARS<small><strong>S-TRUM</strong>, Oppi Mpanda</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6m3XwvNBHjojY12WjnN6e8" aria-label="Spotify · 6 909">6 909</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=73TvURjJa2U" aria-label="YouTube Music · 32 145">32 145</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">39 054</strong>
+</li>
+<li class="dt-row" data-pos="108" data-sound="87" data-total="38373" data-audio="38373" hidden>
+ <span class="dt-rank">108</span>
+ <span class="dt-track">ПЕКЛО<small><strong>S-TRUM</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3kD889HpVYlibXt0LWmFk8" aria-label="Spotify · 6 433">6 433</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=fUWv9iWOfyw" aria-label="YouTube Music · 31 940">31 940</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">38 373</strong>
+</li>
+<li class="dt-row" data-pos="111" data-sound="90" data-total="36313" data-audio="36313" hidden>
+ <span class="dt-rank">111</span>
+ <span class="dt-track">11:11<small><strong>Jenya Kot</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/07t0s89WqoXub7brrSHCg2" aria-label="Spotify · 17 885">17 885</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=kzY17iKjYyY" aria-label="YouTube Music · 18 428">18 428</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">36 313</strong>
+</li>
+<li class="dt-row" data-pos="112" data-sound="92" data-total="35701" data-audio="35701" hidden>
+ <span class="dt-rank">112</span>
+ <span class="dt-track">Вітамінка<small><strong>DARYNNA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4PROLXzwvewhJhNJGi6nnI" aria-label="Spotify · 14 166">14 166</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=nzQ_nZm_DYY" aria-label="YouTube Music · 21 535">21 535</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">35 701</strong>
+</li>
+<li class="dt-row" data-pos="113" data-sound="93" data-total="35426" data-audio="35426" hidden>
+ <span class="dt-rank">113</span>
+ <span class="dt-track">БАРБІ<small><strong>DARYNNA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/6JJa8oDR2ENJXxQGKl6lEX" aria-label="Spotify · 15 655">15 655</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=nttBQM9PPFs" aria-label="YouTube Music · 19 771">19 771</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">35 426</strong>
+</li>
+<li class="dt-row" data-pos="114" data-sound="94" data-total="34839" data-audio="34839" hidden>
+ <span class="dt-rank">114</span>
+ <span class="dt-track">Name<small><strong>Kateryna Huliuk</strong>, The Budchuk</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0nuDVBFbInOUCJXKmuhUk6" aria-label="Spotify · 14 570">14 570</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=_h9l6ispavs" aria-label="YouTube Music · 20 269">20 269</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">34 839</strong>
+</li>
+<li class="dt-row" data-pos="115" data-sound="95" data-total="34734" data-audio="34734" hidden>
+ <span class="dt-rank">115</span>
+ <span class="dt-track">SAY HELLO<small><strong>Роман Дорошенко</strong>, Суспільне Євробачення</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/77j3nrwfGnZEVZEExpK7js" aria-label="Spotify · 12 531">12 531</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=HaOGV69WhkQ" aria-label="YouTube Music · 22 203">22 203</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">34 734</strong>
+</li>
+<li class="dt-row" data-pos="117" data-sound="97" data-total="34080" data-audio="34080" hidden>
+ <span class="dt-rank">117</span>
+ <span class="dt-track">arctic lights<small><strong>sxmewhere.</strong>, ayotwin</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3rl4SZMRvhKX4lxbR1VUnR" aria-label="Spotify · 34 054">34 054</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=FeRaXMbBzaM" aria-label="YouTube Music · 26">26</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">34 080</strong>
+</li>
+<li class="dt-row" data-pos="118" data-sound="98" data-total="33731" data-audio="33731" hidden>
+ <span class="dt-rank">118</span>
+ <span class="dt-track">Єдині<small><strong>FREYA</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/4QwvFRT5rX1Z6hgpqkCRSo" aria-label="Spotify · 23 433">23 433</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=6OU1ErQgAnI" aria-label="YouTube Music · 10 298">10 298</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">33 731</strong>
+</li>
+<li class="dt-row" data-pos="120" data-sound="99" data-total="32481" data-audio="32481" hidden>
+ <span class="dt-rank">120</span>
+ <span class="dt-track">Світло<small><strong>Kateryna Huliuk</strong>, The Budchuk</small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/5xzcPABmrPule67E5p5BHX" aria-label="Spotify · 6 332">6 332</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=5FUU5b7fjDs" aria-label="YouTube Music · 26 149">26 149</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">32 481</strong>
+</li>
+<li class="dt-row" data-pos="121" data-sound="100" data-total="32072" data-audio="32072" hidden>
+ <span class="dt-rank">121</span>
+ <span class="dt-track">Не закохана, а п'яна<small><strong>The Nogi</strong></small></span>
+ <span class="dt-sp"><small>Spotify</small><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/3uozcrkoXXDogWcIbkmuAR" aria-label="Spotify · 6 790">6 790</a></span>
+ <span class="dt-yt"><small>YouTube Music</small><a target="_blank" rel="noopener noreferrer" href="https://music.youtube.com/watch?v=qFUPYU_iNlA" aria-label="YouTube Music · 25 282">25 282</a></span>
+ <span class="dt-clip"><small>Кліп</small><span class="dt-empty">—</span></span>
+ <strong class="dt-total">32 072</strong>
 </li></ol>
-          <div class="dt-note">Враховано всі треки за участю дебютантів, зокрема спільні роботи. На Spotify враховано понад 1 000 прослуховувань на трек, на YouTube Music — лише аудіо без переглядів кліпів. Назва треку відкриває його у Spotify.</div>
+          <div class="dt-note">До рейтингу входять усі треки за участю дебютантів, зокрема спільні роботи. На Spotify враховано треки з понад 1 000 прослуховувань. У режимі «З кліпами» до прослуховувань на Spotify та YouTube Music додано перегляди кліпів на YouTube. Спільні лічильники враховано один раз. Риска означає, що дані не ввійшли до суми.</div>
         </dialog>
         <script>
-          (()=>{const d=document.getElementById('debutTop');
+          (()=>{const d=document.getElementById('debutTop'),list=d.querySelector('ol'),rows=Array.from(list.children),buttons=d.querySelectorAll('[data-mode]');
+          const fmt=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ');
+          function change(mode){
+            const sound=mode==='sound';
+            d.classList.toggle('dt-audio',sound);
+            buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+            let sum=0;
+            rows.sort((a,b)=>Number(a.dataset[mode])-Number(b.dataset[mode]));
+            for(const row of rows){
+              const rank=Number(row.dataset[mode]),total=Number(sound?row.dataset.audio:row.dataset.total);
+              row.hidden=rank>100;
+              if(!row.hidden)sum+=total;
+              row.querySelector('.dt-rank').textContent=rank;
+              row.querySelector('.dt-total').textContent=fmt(total);
+            }
+            list.replaceChildren(...rows);
+            d.querySelector('#dtSum').textContent=fmt(sum)+(sound?' прослуховувань':' прослуховувань і переглядів');
+            d.scrollTop=0;
+          }
+          buttons.forEach(b=>b.addEventListener('click',()=>change(b.dataset.mode)));
           document.getElementById('openDebutTop').addEventListener('click',()=>{d.showModal();d.scrollTop=0});
           d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();
           if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()})})();
