@@ -142,6 +142,8 @@ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --canvas:#282626;--surface:#333338;--pop:#242327;--txt:#f3f3f3;--muted:#c0bfc5;--blue:#84aafb;--lime:#d7da8b;--violet:#b7a5ff;--aqua:#94d9e8;--pink:#f093aa;--mint:#9bdab2;--line:#ffffff18;--shadow:inset 0 1px 0 #ffffff07,0 8px 20px #0001;--gap:16px;--pad:24px;--bar:72px;color-scheme:dark
 }
+</style>
+<style id="reportLayout">
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--bar) + 16px);scroll-behavior:smooth}
 body{margin:0;background:var(--canvas);color:var(--txt);font:400 15px/1.5 Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -941,6 +943,30 @@ dialog::backdrop{background:#080910b8;backdrop-filter:blur(4px)}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+// Some phone WebViews expose a desktop layout viewport even with width=device-width.
+// Keep the same report, breakpoints and touch coordinates in a single coordinate system.
+const reportStyle=document.getElementById('reportLayout');
+const originalLayout=reportStyle.textContent;
+let reportScale=1;
+function fitReport(){
+ const root=document.documentElement,w=root.clientWidth;
+ if(!w)return;
+ const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+ const phoneWidth=screen.width>=320&&screen.width<=600;
+ // Ignore keyboard height changes. If the host also reports a desktop-sized
+ // screen, use a 390px layout only on tall, touch-first phone-shaped displays.
+ const tallTouch=touch&&w<=1100&&Math.max(screen.height,root.clientHeight)>=1.6*w;
+ const widePhone=w>760&&(phoneWidth||tallTouch);
+ const scale=widePhone?w/(phoneWidth?screen.width:390):1;
+ if(scale===reportScale)return;
+ reportScale=scale;
+ // CSS zoom scales lengths, but not media-query thresholds or the viewport units themselves.
+ reportStyle.textContent=scale===1?originalLayout:originalLayout
+  .replace(/@media[^{]+/g,query=>query.replace(/(\d+)px/g,(_,n)=>Math.round(n*scale)+'px'))
+  .replace(/(\d+(?:\.\d+)?)([ds]?v[wh])\b/g,(_,n,unit)=>(n/scale)+unit);
+ root.style.zoom=scale===1?'':String(scale);
+}
+fitReport();
 const S=JSON.parse($('nuam-stats').textContent);
 const D=S.debut,P=S.prior,L=S.lang,A=S.ai,Y=S.plays,links=S.links;
 const e=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -985,9 +1011,9 @@ const tip=$('tip'),dlg=$('dialog'),inside=$('inside');
 function hide(){tip.hidden=true}
 function hint(target,txt,sub){
  tip.innerHTML=`${e(txt)}<b>${e(sub)}</b>`;tip.hidden=false;
- const r=target.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
- tip.style.left=Math.max(9,Math.min(innerWidth-w-9,r.left+(r.width-w)/2))+'px';
- tip.style.top=(r.top-h-10>0?r.top-h-10:Math.min(innerHeight-h-10,r.bottom+10))+'px';
+ const r=target.getBoundingClientRect(),w=tip.offsetWidth*reportScale,h=tip.offsetHeight*reportScale;
+ tip.style.left=Math.max(9,Math.min(innerWidth-w-9,r.left+(r.width-w)/2))/reportScale+'px';
+ tip.style.top=(r.top-h-10>0?r.top-h-10:Math.min(innerHeight-h-10,r.bottom+10))/reportScale+'px';
 }
 function hover(el,on,off=hide){
  el.onpointerenter=ev=>{if(ev.pointerType!=='touch')on()};
@@ -1011,7 +1037,7 @@ document.addEventListener('focusin',ev=>{if(!toc.contains(ev.target)&&!menu.cont
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){hide();if(toc.classList.contains('open')){menuOpen(false);menu.focus()}}});
 function sync(){
  raf=false;
- let i=sections.reduce((found,sec,i)=>sec.getBoundingClientRect().top<=118?i:found,0);
+ let i=sections.reduce((found,sec,i)=>sec.getBoundingClientRect().top<=118*reportScale?i:found,0);
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=sections.length-1;
  if(active===i)return;
  active=i;nav.forEach((n,j)=>j===i?n.setAttribute('aria-current','location'):n.removeAttribute('aria-current'));
@@ -1019,7 +1045,7 @@ function sync(){
 }
 function scrollUpdate(){hide();if(!raf){raf=true;requestAnimationFrame(sync)}}
 addEventListener('scroll',scrollUpdate,{passive:true});
-addEventListener('resize',scrollUpdate);
+addEventListener('resize',()=>{fitReport();scrollUpdate()});
 const share=$('share');
 share.innerHTML=icon('share')+'<span>Поділитися</span>';
 let toastTime;
@@ -1250,7 +1276,7 @@ function trend(){
   draw();
  }
  $('weekly').onclick=()=>switchTo(true);$('monthly').onclick=()=>switchTo(false);
- function pick(ev){if(step)choose(Math.round((ev.clientX-chart.getBoundingClientRect().left-left)/step))}
+ function pick(ev){if(step)choose(Math.round(((ev.clientX-chart.getBoundingClientRect().left)/reportScale-left)/step))}
  chart.onpointerdown=ev=>{chart.setPointerCapture(ev.pointerId);pick(ev)};
  chart.onpointermove=ev=>{if(ev.pointerType==='mouse'||ev.buttons)pick(ev)};
  chart.onkeydown=ev=>{
