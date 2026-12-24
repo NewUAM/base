@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="nuam-report" content="2026-v19">
+<meta name="nuam-report" content="2026-v20">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#282626">
 <meta name="description" content="Музика України за 2026 рік у цифрах. Релізи, жанри, прослуховування, кліпи, дебютанти й топ-100 треків за даними NUAM.">
@@ -624,18 +624,22 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
 .human:before{background:var(--blue)}
 .trend{grid-column:2;grid-row:1/3;padding-left:28px;border-left:1px solid var(--line);display:flex;flex-direction:column}
 .trendHead{justify-content:space-between;flex-wrap:wrap}
-#lineValues{font-size:14px;gap:10px 18px;flex-wrap:wrap;margin:18px 0 8px;font-variant-numeric:tabular-nums}
-#lineValues strong{min-width:106px}
-#aiShare{margin-left:auto;color:#ffaec2}
+.trendHead h3{flex:1 1 265px}
+#lineValues .machine:before,#lineValues .human:before{width:17px;height:3px;border-radius:2px}
+#lineValues .machine,#lineValues .human{white-space:nowrap}
+#lineValues strong{grid-column:1/3;font-weight:400;min-width:0}
+#lineValues strong b{font-weight:700}
+#lineValues strong b::after{content:' · ';font-weight:400}
+#lineValues .human{grid-column:2/4;justify-content:flex-end}
+#lineValues{display:grid;grid-template-columns:auto 1fr auto;font-size:14px;gap:10px 12px;margin:16px 0 8px;font-variant-numeric:tabular-nums}
+#aiShare{grid-area:1/3;justify-self:end;color:#ffaec2}
 #aiLines{flex:1;min-height:220px;cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none;position:relative}
 #aiLines svg{position:absolute;inset:0;display:block;overflow:visible;pointer-events:none}
 #aiLines text{fill:var(--muted);font:12px Rubik,sans-serif}
 #categories .tags{padding-bottom:6px}
 @media(max-width:1100px){
  #ai{gap:16px 20px}.trend{padding-left:20px}
- #lineValues{display:grid;grid-template-columns:1fr auto;gap:7px 12px}
- #aiShare{grid-area:1/2;text-align:right}
- #lineValues .human{justify-content:end}
+ #lineValues{gap:8px 10px}
 }
 @media(max-width:835px){
  #ai{grid-template-columns:1fr;grid-template-rows:auto;gap:16px}.trend{grid-area:auto;border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
@@ -646,18 +650,22 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
  .aiTotals p{gap:2px}
  .aiTotals span{font-size:13px;gap:5px}
  .aiTotals strong{font-size:15px}
- .trend{border:0;padding:0}
- .trendHead h3{display:none}
+ .trend{padding-top:15px}
+ .trendHead{gap:12px}
  .trendHead .switch{width:100%}.trendHead button{flex:1;padding-inline:4px}
  #lineValues{margin-top:12px}
  #lineValues{font-size:13px;gap:8px 4px}
  #lineValues span{gap:5px}
+ #lineValues .machine:before,#lineValues .human:before{width:13px}
  #aiLines{min-height:206px}#aiLines text{font-size:11px}
  .placeStats>div{font-size:13px;gap:6px;grid-template-columns:1fr auto 52px}
 }
 @media(max-width:380px){
- #lineValues .machine,#lineValues .human{font-size:12px;gap:4px}
- #lineValues b{font-size:13px}
+ #lineValues .machine,#lineValues .human{font-size:12px;gap:3px}
+ #lineValues .machine:before,#lineValues .human:before{width:10px}
+ #lineValues strong b{display:block}
+ #lineValues strong b::after{content:none}
+ #lineValues b{font-size:12px}
  #aiLines{min-height:clamp(148px,calc(100svh - 420px),206px)}
 }
 
@@ -1401,6 +1409,7 @@ section>.foldButton,#duration .foldButton{margin-top:var(--gap)}
 #videos .foldButton + .grid,#creators .foldButton:not([hidden]) + .grid{margin-top:var(--gap)}
 #videoLevels .vBar{grid-template-columns:148px 1fr 48px;min-height:24px}
 #videoLevels .switch{align-self:flex-start}
+#vCaption{margin:7px 0 12px}
 #videoLevels .switch button{white-space:normal}
 #videoLevels .vLine i{min-width:2px}
 #videoLevels .vLine i[style="width:0%"]{min-width:0}
@@ -1782,12 +1791,12 @@ function monthly(isDebut){
  const max=Math.max(...counts),unit=max>3000?1000:max>500?100:10,step=Math.max(1,Math.ceil(max/4/unit))*unit;
  const peaks=[S.week.high,S.week.low];
  const lastMonth=months.at(-1),partial=lastMonth.indices.length<new Date(Date.UTC(2026,lastMonth.i+1,0)).getUTCDate();
- card.innerHTML=`<h3>${isDebut?'Дебюти за місяцями':'Нові треки за місяцями'}</h3>${note(isDebut?'Виберіть місяць. «За днями» покаже, хто дебютував.':'Виберіть місяць. «За днями» відкриває календар.')}
+ card.innerHTML=`<h3>${isDebut?'Дебюти за місяцями':'Нові треки за місяцями'}</h3>${note(isDebut?'Стовпчики показують кількість нових проєктів. Кнопка «За днями» відкриває календар дебютів.':'Виберіть місяць і натисніть «За днями», щоб відкрити календар релізів.')}
  <div class="monthRead" aria-live="polite"></div>
  <div class="bars"><div class="axis" aria-hidden="true">${[0,1,2,3,4].map(k=>`<span><i>${num(step*k)}</i></span>`).join('')}</div>
  ${months.map(({i,name},j)=>`<button class="col${partial&&j===months.length-1?' partial':''}" style="--val:${counts[j]*25/step}%" aria-label="${name}, ${format(counts[j])}. Відкрити календар" aria-haspopup="dialog"><i style="height:var(--val)"></i><small>${num(counts[j])}</small><em><span class="full">${short[i]}</span><span class="tiny">${String(i+1).padStart(2,'0')}</span></em></button>`).join('')}</div>
  ${partial?`<p class="partialNote">${lastMonth.name} · дані до ${lastMonth.indices.length} ${gen[lastMonth.i]} включно</p>`:''}
- ${isDebut?action('directory','Усі дебютанти · '+num(D.count)):`<div class="peaks">${peaks.map((v,i)=>v.indices.map(k=>`<button data-day="${k}">${icon(i?'low':'high')}${i?'Мінімум':'Максимум'} <b>${num(v.value)}</b> · ${Number(S.calendar.labels[k].slice(0,2))} ${gen[+S.calendar.labels[k].slice(3)-1]}</button>`).join('')).join('')}</div>`}`;
+ ${isDebut?action('directory','Усі дебютанти · '+num(D.count)):`<div class="peaks">${peaks.map((v,i)=>v.indices.map(k=>`<button data-day="${k}">${icon(i?'low':'high')}${i?'Найменше':'Найбільше'} за день · <b>${tracks(v.value)}</b> · ${Number(S.calendar.labels[k].slice(0,2))} ${gen[+S.calendar.labels[k].slice(3)-1]}</button>`).join('')).join('')}</div>`}`;
  const read=card.querySelector('.monthRead');
  const buttons=all('.col',card);
  const touch=()=>matchMedia('(pointer:coarse)').matches||window.innerWidth/reportScale<761;
@@ -1867,13 +1876,13 @@ function bindPie(id,rows,total,title){
  })
 }
 const formats=['Сингли','Мініальбоми','Альбоми','Збірки'].map((name,i)=>({name,count:S.stats['SEAC'[i]]}));
-$('formats').innerHTML=`<h3>Формати релізів</h3>${note('Кожен альбом — один реліз незалежно від кількості треків.')}${pie(formats,S.total,'релізів')}${link(links.albums,'Знайти альбом у NUAM Albums')}`;
+$('formats').innerHTML=`<h3>Формати релізів</h3>${note('Кожен реліз враховано один раз, незалежно від кількості треків.')}${pie(formats,S.total,'релізів')}${link(links.albums,'Знайти альбом у NUAM Albums')}`;
 bindPie('formats',formats,S.total,'релізів');
 const w=S.week,best=Math.max(...w.means);
-$('weekday').innerHTML=`<h3>Коли виходить нова музика</h3>${note(weekday.filter((_,i)=>w.means[i]===best).join(', ')+' — '+tracks(best)+' за день у середньому. Це найбільше за тиждень.')}<div class="dayBars">${w.means.map((n,i)=>`<button class="${n===best?'best':''}" aria-label="${weekday[i]}, у середньому ${tracks(n)}"><b>${n??'—'}</b><i style="height:${n/best*100}%"></i><span>${days[i]}</span></button>`).join('')}</div>`;
+$('weekday').innerHTML=`<h3>Нові треки за днями тижня</h3>${note('Середня кількість нових треків за день. Жовтим виділено найвищий показник.')}<div class="dayBars">${w.means.map((n,i)=>`<button class="${n===best?'best':''}" aria-label="${weekday[i]}, у середньому ${tracks(n)}"><b>${n??'—'}</b><i style="height:${n/best*100}%"></i><span>${days[i]}</span></button>`).join('')}</div>`;
 $('weekday').insertAdjacentHTML('beforeend','<p class="dayDetail sub" aria-live="polite"></p>');
 all('.dayBars button').forEach((b,i)=>{
- const t=()=>{$('weekday').querySelector('.dayDetail').textContent=weekday[i]+' · усього '+tracks(w.sums[i]);all('.dayBars button').forEach(x=>x.classList.toggle('pointed',b===x))};
+ const t=()=>{$('weekday').querySelector('.dayDetail').textContent=weekday[i]+' · у середньому '+num(w.means[i])+', загалом '+tracks(w.sums[i]);all('.dayBars button').forEach(x=>x.classList.toggle('pointed',b===x))};
  hover(b,t,()=>{});b.onclick=t;if(w.means.indexOf(best)===i)t();
 });
 $('artists').tabIndex=-1;
@@ -1902,7 +1911,7 @@ function renderDuration(){
  </div>
  <div class="timeContent">
  <div id="timePlot">
- <div class="spread timeChooser"><strong>Тривалість у хвилинах</strong><select aria-label="Треки на гістограмі тривалості" id="timeGroup">
+ <div class="spread timeChooser"><strong>Кількість треків за тривалістю</strong><select aria-label="Треки на гістограмі тривалості" id="timeGroup">
  ${opts(0,4,'Добірки')+opts(4,4+groups.length,'Напрями')+opts(4+groups.length,allGroups.length,'Жанри')}</select></div>
  <p class="sub" id="timeGroupInfo"></p>
  <div class="timeBins" role="group" aria-label="Тривалість треків у хвилинах"></div>
@@ -1919,7 +1928,7 @@ function renderDuration(){
  function distribution(){
   syncChoice(pick);
   const g=allGroups[+pick.value][1],counts=g.hist,peak=Math.max(...counts);
-  $('timeGroupInfo').textContent=g===catalog?'Виберіть стовпчик, щоб побачити кількість і частку треків.':tracks(g.n)+' · медіана '+clockTime(g.median)+' · у середньому '+clockTime(trackMean(g));
+  $('timeGroupInfo').textContent='Тривалість у хвилинах. Виберіть стовпчик, щоб побачити кількість і частку треків.'+(g===catalog?'':' '+tracks(g.n)+' · медіана '+clockTime(g.median)+' · у середньому '+clockTime(trackMean(g)));
   const part=n=>n&&n/g.n<.0005?'&lt;0,1%':pct(n,g.n);
   bins.innerHTML=counts.map((n,i)=>`<button aria-label="${names[i]} · ${tracks(n)}" aria-pressed="false"><span><i style="height:${peak?n/peak*100:0}%"></i></span><small>${['&lt;1','1–2','2–3','3–4','4–5','5–6','6+'][i]}</small></button>`).join('');
   const buttons=all('button',bins);
@@ -2007,9 +2016,10 @@ function renderVideos(){
  }
  const compact=n=>n>=1e6?n/1e6+' млн':n/1000+' тис.';
 
- $('videoLevels').innerHTML='<h3>Рубежі переглядів</h3><div class="switch" role="group" aria-label="Як рахувати кліпи"><button id="vReached">Досягли рубежу</button><button id="vRanges">За діапазонами</button></div><div class="vBars"></div><p class="sub" id="vExplanation"></p>';
+ $('videoLevels').innerHTML='<h3>Скільки переглядів набрали кліпи</h3><p id="vCaption" class="sub"></p><div class="switch" role="group" aria-label="Як рахувати кліпи"><button id="vReached">Досягли рубежу</button><button id="vRanges">За діапазонами</button></div><div class="vBars"></div><p class="sub" id="vExplanation"></p>';
  function levels(ranges){
   $('vReached').setAttribute('aria-pressed',String(!ranges));$('vRanges').setAttribute('aria-pressed',String(ranges));
+  $('vCaption').textContent=ranges?'Кількість кліпів у кожному діапазоні переглядів.':'Скільки кліпів набрали щонайменше вказану кількість переглядів.';
   const total=v.measured[0],below=total-v.levels[0];
   const starts=ranges?[0,...v.thresholds]:v.thresholds;
   const list=ranges?[total,...v.levels]:v.levels;
@@ -2017,7 +2027,7 @@ function renderVideos(){
    const x=ranges?list[i]-(list[i+1]||0):list[i],next=starts[i+1];
    return bar(ranges&&next?num(n)+'–'+num(next-1):'Від '+compact(n),num(x),total?100*x/total:0)
   }).join('');
-  $('vExplanation').textContent=ranges?count(total)+' · кожен кліп належить лише до одного діапазону.':'Менше ніж 1 000 переглядів — '+count(below)+'.';
+  $('vExplanation').textContent=ranges?'Усього в цих діапазонах — '+count(total)+'.':'Менше ніж 1 000 переглядів — '+count(below)+'.';
  }
  $('vReached').onclick=()=>levels(false);$('vRanges').onclick=()=>levels(true);levels(false);
 
@@ -2025,7 +2035,7 @@ function renderVideos(){
  const groups=S.genres.map(g=>g.name),styles=S.genres.flatMap(g=>g.items.map(t=>t.name));
  const shares=i=>(i?v.genres:v.groups).map(([n,d],k)=>[(i?styles:groups)[k],n,d]).sort((a,b)=>b[1]/(b[2]||1)-a[1]/(a[2]||1));
  const genreRow=([name,n,d])=>bar(name,pct(n,d),100*n/(d||1),num(n)+' із '+num(d));
- $('videoGenres').innerHTML='<h3>Частка треків із кліпами</h3>'+note('У кожному рядку — кількість треків із кліпом і загальна кількість треків.')+tabs(['Напрями','Жанри'],'Групування треків')+'<div id="vShares" aria-live="polite"></div>'+action('vAll','Усі жанри');
+ $('videoGenres').innerHTML='<h3>Частка треків із кліпами</h3>'+note('Скільки треків у кожному напрямі чи жанрі мають кліп на YouTube.')+tabs(['Напрями','Жанри'],'Групування треків')+'<div id="vShares" aria-live="polite"></div>'+action('vAll','Усі жанри');
  bind($('videoGenres'),i=>{$('vShares').innerHTML=shares(i).slice(0,5).map(genreRow).join('')});
  $('vAll').onclick=()=>show('Частка треків із кліпами',note('У кожному рядку — кількість треків із кліпом і загальна кількість треків у жанрі.')+'<div id="vStyles">'+shares(1).map(genreRow).join('')+'</div>');
  const artists=v.artists.map(([id,name,count])=>({name,count,url:'https://open.spotify.com/artist/'+id}));
@@ -2047,9 +2057,9 @@ function measure(name,value,max,i,button=false){
  return button?`<button class="measure" aria-haspopup="dialog">${body}${icon('next')}</button>`:`<div class="measure">${body}</div>`
 }
 const byCount=(a,b)=>b.count-a.count,genres=S.genres.slice().sort(byCount);
-$('styles').innerHTML=`<h3>Музичні напрями</h3>${note('Виберіть напрям, щоб побачити жанри та їхні плейлісти.')}<div class="lists">${genres.map((g,i)=>measure(g.name,g.count,genres[0].count,i,true)).join('')}</div><p class="sub">Один трек може належати до кількох напрямів.</p>`;
+$('styles').innerHTML=`<h3>Музичні напрями</h3>${note('Кількість треків у кожному напрямі. Виберіть напрям, щоб відкрити жанри й плейлісти.')}<div class="lists">${genres.map((g,i)=>measure(g.name,g.count,genres[0].count,i,true)).join('')}</div><p class="sub">Один трек може належати до кількох напрямів.</p>`;
 const langs=L.items.slice().sort(byCount);
-$('languages').innerHTML=`<h3>Мови пісень</h3>${note(tracks(L.vocal)+' з вокалом. В одному треку може звучати кілька мов. Назва мови відкриває плейліст.')}${pie(langs,L.total,'позначка',true)}${action('langInfo','Як змінювалася частка російськомовних треків')}`;
+$('languages').innerHTML=`<h3>Мови пісень</h3>${note(tracks(L.vocal)+' з вокалом. Кожна мова треку має окрему позначку. На діаграмі — частка кожної мови серед усіх позначок. Назва мови відкриває плейліст.')}${pie(langs,L.total,'позначка',true)}${action('langInfo','Російська мова за роками й жанрами')}`;
 const langWord=plural(L.total,['позначка','позначки','позначок']);
 $('languages').querySelector('.core span').textContent=langWord;bindPie('languages',langs,L.total,langWord);
 
@@ -2067,9 +2077,9 @@ function renderSound(){
   return {lo,hi,name:!i?'До 60':i===8?'Від 200':lo+'–'+hi,count:totals(tempo.filter(([v])=>v>=lo&&v<=hi).map(x=>x[1]))};
  });
  const peak=Math.max(...bands.map(x=>x.count));
- $('tempoCard').innerHTML=`<h3>Темп</h3>
+ $('tempoCard').innerHTML=`<h3>Темп треків</h3>
  <div class="tempoFigures"><div><strong>${num(Math.round(main.median))}</strong> BPM<span>Медіана</span></div><div><strong>${bpm(main)}</strong> BPM<span>Найчастіший темп</span></div></div>
- ${note('BPM — кількість ударів за хвилину. Половина треків має темп не вищий за медіану.'+(main.modes.length===1?' З темпом '+bpm(main)+' BPM — '+tracks(main.modeN)+'.' :''))}
+ ${note('BPM — кількість ударів за хвилину. Стовпчики показують кількість треків у кожному діапазоні темпу.'+(main.modes.length===1?' З темпом '+bpm(main)+' BPM — '+tracks(main.modeN)+'.' :''))}
  <div class="tempoBins" role="group" aria-label="Кількість треків за темпом">${bands.map((t,i)=>`<button aria-label="${t.name} BPM, ${tracks(t.count)}" aria-pressed="false"><span><i style="height:${t.count/peak*100}%"></i></span><small>${i===0?'&lt;60':i===8?'200+':t.lo}</small></button>`).join('')}</div>
  <div id="tempoInfo" class="soundRead" aria-live="polite"></div>${action('tempoList','Усі значення BPM')}`;
  const buttons=all('.tempoBins button');
@@ -2107,9 +2117,9 @@ function renderSound(){
  const select=opts(0,4,'Добірки')+opts(4,split,'Напрями')+opts(split,names.length,'Жанри');
  const terms=[['Енергійність','Наскільки інтенсивно звучить музика'],['Танцювальність','Наскільки зручно рухатися під ритм'],['Акустичність','Наскільки ймовірно, що запис акустичний'],['Позитивність звучання','Від сумного до життєрадісного звучання']];
  const presets=[[0,3],[1,2],[4,5]];
- $('soundCompare').innerHTML=`<div class="spread"><h3>Порівняти звучання</h3>
+ $('soundCompare').innerHTML=`<div class="spread"><h3>Чим відрізняється звучання</h3>
  <div class="switch" role="group" aria-label="Готові порівняння">${['Дебютанти','ШІ / без ШІ','Жанри'].map(name=>'<button aria-pressed="false">'+name+'</button>').join('')}</div></div>
- ${note('Виберіть дві добірки, два напрями або два жанри.')}
+ ${note('Виберіть дві групи треків. Смуги показують середні оцінки Spotify від 0 до 100. Що вища оцінка, то виразніша риса.')}
  <div class="soundPick">${['A','B'].map((k,i)=>`<div><select id="sound${k}" aria-label="${i?'Друга':'Перша'} група для порівняння">${select}</select><p id="soundSize${k}"></p></div>`).join('')}</div>
  <div id="soundOutcome" aria-live="polite"></div>`;
  const picks=[$('soundA'),$('soundB')],presetBtns=all('#soundCompare .switch button');
@@ -2127,7 +2137,7 @@ function renderSound(){
    <div class="traitValues"><b>${g[0].n?unit(g[0].means[k]):'—'}</b><strong>${label}</strong><b>${g[1].n?unit(g[1].means[k]):'—'}</b></div>
    ${g.map((group,j)=>`<div class="track" aria-hidden="true"><i style="width:${group.n?group.means[k]:0}%;--tone:var(--${j?'mint':'blue'})"></i></div>`).join('')}
    <p class="sub">${help}</p></div>`).join('')}</div>
-   ${note('Середні оцінки Spotify від 0 до 100. Що вища оцінка, то виразніша риса.')}
+
    <div class="soundTable">${cell(labels[0],labels[1],'Показник')}
    ${stat('Медіанний темп',t=>num(Math.round(t.median))+' BPM')}
    ${stat('Найчастіший темп',t=>bpm(t)+' BPM')}
@@ -2148,8 +2158,8 @@ function renderCreators(){
  const anon=['Генеративний ШІ','Народна й традиційна музика','Суспільне надбання','Невідоме авторство'];
  const personCount=n=>num(n)+' '+plural(n,['артист','артисти','артистів']);
  $('creatorsCoverage').textContent='За даними Spotify';
- $('creditRoles').innerHTML=`<h3>Автори музики, текстів та учасники запису</h3>
- ${note('Виберіть роль, щоб побачити рейтинг за кількістю треків або прослуховувань.')}
+ $('creditRoles').innerHTML=`<h3>У скількох треках зазначено кожну роль</h3>
+ ${note('Для одного треку можуть бути вказані кілька ролей. Виберіть роль, щоб відкрити рейтинг.')}
  <div class="crBars">${C.roles.map(({n},i)=>`<button data-role="${i}" aria-label="${labels[i]} · ${tracks(n)} · Перейти до рейтингу"><span>${source[i]}</span><b>${num(n)}</b>${icon('go')}<span class="track"><i style="--tone:var(--blue);width:${100*n/S.tracks}%"></i></span></button>`).join('')}</div>
  <div class="roleLinks">${action('productionInfo','Ролі продюсерів','info')}${action('creditOther','Записи без імені автора')}</div>`;
  $('productionInfo').onclick=()=>show('Ролі продюсерів',`<div class="prose"><p><b>Студійне продюсування</b> — робота над записом і звучанням треку в студії.</p><p><b>Продюсування</b> — загальна роль продюсера. Вона може охоплювати творчі й організаційні рішення.</p><p>У Spotify ці ролі вказують окремо. В однієї людини можуть бути обидві.</p></div>`);
@@ -2158,7 +2168,7 @@ function renderCreators(){
    anon.map((x,i)=>`<div class="crOther rule"><h3>${x}</h3><b>${tracks(C.other[i])}</b>${C.roles.map((v,j)=>v.other[i]?'<div class="spread"><span>'+source[j]+'</span><b>'+num(v.other[i])+'</b></div>':'').join('')}</div>`).join('')+
    note('Один трек може мати кілька таких позначок. Тут показано саме позначки зі Spotify.'));
  };
- $('selfWriting').innerHTML=`<h3>Хто пише для себе</h3>
+ $('selfWriting').innerHTML=`<h3>Скільки артистів пишуть для себе</h3>
  <p class="big">${pct(C.self[2],C.known)}</p>
  <p class="crSelfText">${personCount(C.self[2])} — серед авторів і музики, і тексту хоча б одного власного треку.</p>
  <div class="crSelfBars">${['Музика','Текст','Музика й текст одного треку'].map((label,i)=>`<div><div class="spread"><span>${label}</span><b>${num(C.self[i])}</b></div><div class="track"><i style="--tone:var(--mint);width:${100*C.self[i]/C.known}%"></i></div></div>`).join('')}</div>
@@ -2229,8 +2239,8 @@ function drawPopularity(){
  const rows=[['Усі платформи',total],['Spotify',g=>g.spotify],['YouTube Music',g=>g.music],['Кліпи на YouTube',g=>g.clips]];
  const x=average(a),y=average(b),ratio=Math.max(x,y)/Math.min(x,y);
  const legend='<div class="compareKey"><span class="machine">ШІ</span><span class="human">Без позначки ШІ</span></div>';
- $('aiPlatforms').innerHTML=`<div class="spread"><h3>Популярність за платформами</h3>
- <div class="switch" role="group" aria-label="Показники за платформами"><button id="relativeAI" aria-pressed="true">Частки</button><button id="absoluteAI" aria-pressed="false">Числа</button></div></div>
+ $('aiPlatforms').innerHTML=`<div class="spread"><h3>Прослуховування й перегляди за платформами</h3>
+ <div class="switch" role="group" aria-label="Показники за платформами"><button id="relativeAI" aria-pressed="true">Частки</button><button id="absoluteAI" aria-pressed="false">Кількість</button></div></div>
  ${legend}<div id="shareRows" aria-live="polite"></div>
 `;
  function mode(relative){
@@ -2246,11 +2256,11 @@ function drawPopularity(){
  const line=(label,read)=>`<tr><th scope="row">${label}</th>${pair.map(g=>'<td>'+read(g)+'</td>').join('')}</tr>`;
  const lead=Number.isFinite(ratio)&&ratio>=1.05?
   `<p class="compareLead">На один трек ${x>y?'із позначкою ШІ':'без позначки ШІ'} в середньому припадає <strong>у ${num(+ratio.toFixed(1))} раза більше</strong> прослуховувань і переглядів.</p>`:'';
- $('aiMetrics').innerHTML=`<h3>Як відрізняється популярність</h3>${lead}
+ $('aiMetrics').innerHTML=`<h3>Скільки прослуховувань і переглядів набирає трек</h3>${lead}
  <table aria-label="Порівняння треків"><thead><tr><th scope="col">Показник</th><th scope="col">ШІ</th><th scope="col">Без позначки ШІ</th></tr></thead>
  <tbody>${line('У середньому на трек',g=>amount(average(g)))}
  ${line('Медіана на трек',g=>g.median==null?'—':num(g.median))}
- ${line('Треків із 1 млн і більше',g=>num(g.million))}
+ ${line('Треків із мільйоном і більше',g=>num(g.million))}
  </tbody></table>
  ${note('Медіана показує результат треку посередині списку за популярністю. На неї менше впливають окремі хіти.')}
 `;
@@ -2264,10 +2274,10 @@ $('ai').innerHTML=`<div class="aiIntro"><h3>Частка ШІ-музики</h3>
 <p><span class="human">Без позначки ШІ</span><b>${num(S.tracks-A.tracks)}</b></p></div>
 <div class="duoLabel"><span>Нові треки</span><b>${pct(A.tracks,S.tracks)}</b></div>${ruler(A.tracks,S.tracks,'var(--pink)','var(--blue)')}
 <div class="duoLabel"><span>Прослуховування й перегляди</span><b>${pct(aiPlays,Y.total)}</b></div>${ruler(aiPlays,Y.total,'var(--pink)','var(--blue)')}</div>
-<div class="trend"><div class="trendHead"><h3>Вихід нових треків</h3>
+<div class="trend"><div class="trendHead"><h3 id="trendTitle"></h3>
 <div class="switch" role="group" aria-label="Період графіка"><button id="monthly" aria-pressed="true">За місяцями</button><button id="weekly" aria-pressed="false">За тижнями</button></div></div>
-<div id="lineValues"><strong></strong><span class="machine">ШІ <b></b></span><span class="human">Без позначки ШІ <b></b></span><span id="aiShare"></span></div>
-<div id="aiLines" role="slider" tabindex="0" aria-label="Кількість нових треків за період. Переміщуйтеся стрілками" aria-valuemin="1"></div>
+<div id="lineValues"><strong></strong><span class="machine">ШІ-треки <b></b></span><span class="human">Без позначки ШІ <b></b></span><span id="aiShare"></span></div>
+<div id="aiLines" role="slider" tabindex="0" aria-label="Кількість нових треків із позначкою ШІ та без неї. Виберіть період стрілками" aria-valuemin="1"></div>
 <div class="aiSteps"><button id="backWeek" aria-label="Попередній тиждень">${icon('back')}</button><button id="nextWeek" aria-label="Наступний тиждень">${icon('next')}</button></div><p class="readout"  id="lineNote"></p></div>
 <div class="aiInfo"><h3>${num(A.artists)} ${plural(A.artists,['профіль','профілі','профілів'])} артистів із ШІ-треками</h3>
 
@@ -2290,10 +2300,10 @@ function trend(){
  function choose(i){
   selected=Math.max(0,Math.min(rows.length-1,i));
   const {label,ai,other,total}=rows[selected],share=pct(ai,total);
-  out.querySelector('strong').textContent=label;
+  out.querySelector('strong').innerHTML='<b>'+e(label)+'</b> '+tracks(total);
   out.querySelector('.machine b').textContent=num(ai);
   out.querySelector('.human b').textContent=num(other);
-  $('aiShare').textContent=share+' ШІ';
+  $('aiShare').textContent='Частка ШІ '+share;
   $('backWeek').disabled=selected===0;$('nextWeek').disabled=selected===rows.length-1;
   chart.setAttribute('aria-valuenow',selected+1);
   chart.setAttribute('aria-valuetext',label+', ШІ — '+num(ai)+', без позначки ШІ — '+num(other)+', частка ШІ — '+share);
@@ -2323,6 +2333,7 @@ function trend(){
  }
  function switchTo(w){
   week=w;rows=sets[+week];selected=rows.length-1;
+  $('trendTitle').textContent=week?'Скільки треків виходило щотижня':'Скільки треків виходило щомісяця';
   $('weekly').setAttribute('aria-pressed',w);$('monthly').setAttribute('aria-pressed',!w);  $('backWeek').parentElement.hidden=!week;
   chart.setAttribute('aria-valuemax',rows.length);
   $('lineNote').textContent=rows.some(r=>r.partial)?(week?'Пунктиром позначено неповні тижні.':'Пунктиром позначено неповний місяць.'):'';
@@ -2352,7 +2363,7 @@ $('newcomers').innerHTML=`<h3>Дебютанти 2026 року</h3><div class="t
  </div><div class="spread rule">${sourcesOf(D.plays)}<a href="#top" id="openRookies" class="flat">Топ-100 треків дебютантів ${icon("up")}</a></div>`;
 const dg=D.genres;
 const debutRows=n=>dg.items.slice(0,n).map(([name,count])=>measure(name==='for children'?'For Children':name.charAt(0).toUpperCase()+name.slice(1),count,dg.items[0][1],2)).join('');
-$('debutGenres').innerHTML=`<h3>Жанри дебютантів</h3>${note('Один проєкт може з’явитися в кількох жанрах.')}<div class="lists">${debutRows(6)}</div>${action('allGenres','Усі жанри · '+dg.items.length)}`;
+$('debutGenres').innerHTML=`<h3>Жанри дебютантів</h3>${note('Кількість дебютних проєктів у кожному жанрі. Один проєкт може мати кілька жанрів.')}<div class="lists">${debutRows(6)}</div>${action('allGenres','Усі жанри · '+dg.items.length)}`;
 $('prior').innerHTML=`<h3>Дебютанти 2025 року — рік потому</h3><div class="triptych">
  ${platform('Активні проєкти','star','var(--aqua)',P.active,`${pct(P.active,P.count)} із ${num(P.count)} дебютантів`)}
  ${platform('Нові треки','track','var(--blue)',P.tracks,num(P.collabs)+' спільних робіт')}
@@ -2377,12 +2388,12 @@ all('#styles .measure').forEach((el,i)=>el.onclick=()=>library(genres[i].name,ge
  const stat=S.duration.genres[index];
  return {...item,tip:stat.n?'Медіанна тривалість · '+clockTime(stat.median):''};
 }),'Кількість треків у жанрах. Оберіть жанр, щоб відкрити плейліст у Spotify. Один трек може входити до кількох плейлістів.',false));
-$('allGenres').onclick=()=>show('Жанри дебютантів',note('Кілька жанрів мають '+num(dg.multi)+' із '+num(D.count)+' дебютантів.')+`<div class="lists">${debutRows(dg.items.length)}</div>`);
+$('allGenres').onclick=()=>show('Жанри дебютантів',note('Числа показують кількість проєктів. Кілька жанрів мають '+num(dg.multi)+' із '+num(D.count)+' дебютантів.')+`<div class="lists">${debutRows(dg.items.length)}</div>`);
 $('directory').onclick=()=>library('Дебютанти 2026 року',D.artists.flatMap((group,k)=>group.map(([name,url])=>({name,url,tip:S.calendar.labels[k]+'.2026'}))).sort((a,b)=>a.name.localeCompare(b.name,'uk')),'Дата дебюту та посилання на Spotify.');
 $('showAll').onclick=()=>library('Жанри й категорії',S.categories.map(t=>t.name==='Electronic'?{...t,name:'Electronic (жанр)'}:t).sort(byCount),'Кількість треків за категоріями. Натисніть на рядок, щоб відкрити плейліст у Spotify.');
 $('langInfo').onclick=()=>show('Російськомовні треки',`${note('Частка російської серед усіх мовних позначок за роками.')}
 <div class="results">${[...L.history,{year:2026,percent:100*L.items[1].count/L.total,artists:S.artists}].map(t=>`<div><b>${t.year}</b><span>${num(t.artists)} артистів у базі</span><b>${pct(t.percent,100,2)}</b></div>`).join('')}</div>
-<h3>Жанри у 2026 році</h3>${note('Один трек може належати до кількох жанрів.')}<div class="lists">${L.genres.map(t=>measure(t.name,t.count,Math.max(...L.genres.map(x=>x.count)),0)).join('')}</div>`);
+<h3>Російськомовні треки за жанрами у 2026 році</h3>${note('Один трек може належати до кількох жанрів.')}<div class="lists">${L.genres.map(t=>measure(t.name,t.count,Math.max(...L.genres.map(x=>x.count)),0)).join('')}</div>`);
 $('playInfo').onclick=()=>show('Що враховано',`<div class="prose">
 <p>До загальної суми входять прослуховування у Spotify і YouTube Music та перегляди кліпів на YouTube.</p>
 <p>Повторні прослуховування теж входять до суми.</p></div>`);
@@ -2494,11 +2505,11 @@ function renderHits(){
   }).join('')+'</tbody></table>';
  }
 
- $('hits').innerHTML=`<div class="spread hitHeading"><h3 id="hitTitle">Де найчастіше слухають треки</h3><a href="#top" id="openYear" class="flat">До топ-100 ${icon('down')}</a></div>
- ${note('Кількість і частка треків, у яких одна платформа випередила дві інші за прослуховуваннями чи переглядами.')}
+ $('hits').innerHTML=`<div class="spread hitHeading"><h3 id="hitTitle">На якій платформі треки найпопулярніші</h3><a href="#top" id="openYear" class="flat">До топ-100 ${icon('down')}</a></div>
+ ${note('Кожен трек зараховано до платформи, де він набрав найбільше прослуховувань або переглядів. Відсотки — від кількості треків у рядку.')}
  ${matrix('Добірка',charts.map((c,i)=>[i,i?c:'Усі треки з лідером']))}
 
- <div class="hitMore"><p>Кліп набрав більше переглядів, ніж прослуховувань у Spotify та YouTube Music разом</p>
+ <div class="hitMore"><p>У скількох треків переглядів кліпу більше, ніж прослуховувань у Spotify та YouTube Music разом?</p>
  <div><span>${charts[0]}<b>${num(catalog.all.strong)}</b></span>${charts.slice(1).map((name,i)=>`<button data-chart="${i+1}" data-source="4" data-places="${stats[i+1].strong.join(',')}" data-label="${name}" ${stats[i+1].strong.length?'':'disabled'}>${name}<b>${stats[i+1].strong.length}</b></button>`).join('')}</div></div>
  <div class="spread hitFoot">${action('hitBreak','Порівняти за жанрами, мовами й ШІ')}<small>Числа в топах відкривають списки треків.</small></div>`;
  let chart=0,part=1;
@@ -2521,14 +2532,14 @@ function renderHits(){
   }
  }
  function breakdown(){
-  show('Де найчастіше слухають треки',`<div id="hitPanel"><label>Добірка<select id="hitChart" aria-label="Добірка для порівняння">${charts.map((n,i)=>`<option value="${i}" ${i===chart?'selected':''}>${n}</option>`).join('')}</select></label>
+  show('На якій платформі треки найпопулярніші',`<div id="hitPanel"><label>Добірка<select id="hitChart" aria-label="Добірка для порівняння">${charts.map((n,i)=>`<option value="${i}" ${i===chart?'selected':''}>${n}</option>`).join('')}</select></label>
    <div class="switch" role="group" aria-label="Групувати треки за">${sets.map(x=>'<button>'+x[0]+'</button>').join('')}</div><div id="hitMatrix"></div></div>`);
   function draw(){
    const [label,key,names]=sets[part],h=stats[chart]||catalog;
    all('.switch button',$('hitPanel')).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===part)));
    const size=x=>chart?x[2].length:x[2].n;
    const rows=h[key].map((places,i)=>[chart,names[i],places]).filter(x=>size(x)>0).sort((a,b)=>size(b)-size(a));
-   $('hitMatrix').innerHTML=note('Кількість треків, у яких лідирує кожна платформа.'+(chart?' Натисніть на число, щоб побачити треки.':'')+(part<3?' Трек може входити до кількох груп.':''))+matrix(label,rows);
+   $('hitMatrix').innerHTML=note('Числа й відсотки показують, для скількох треків у рядку лідирує кожна платформа.'+(chart?' Натисніть на число, щоб побачити треки.':'')+(part<3?' Трек може входити до кількох груп.':''))+matrix(label,rows);
    inside.scrollTop=0;
   }
   $('hitChart').onchange=ev=>{chart=+ev.target.value;draw()};
@@ -2549,7 +2560,7 @@ $('heroTop').onclick=$('openYear').onclick=nav.find(a=>a.hash==='#top').onclick=
 search.oninput=()=>{page=0;ranking()};ranking();
 const G=S.geography;
 $('cities').innerHTML=`<h3>${icon('pin')}Міста артистів</h3>
-${note('Активні артисти за містами й селами')}
+${note('Кількість активних артистів у кожному місті чи селі.')}
 <div class="breakrows">${G.items.slice(0,5).map(x=>measure(x.name,x.count,G.items[0].count,3)).join('')}</div>
 <div id="coverage" class="sub">Населений пункт відомий для ${num(G.known)} артистів, лише регіон — для ${num(G.regional)}.</div>
 ${action('cityList','Усі населені пункти · '+num(G.items.length))}`;
@@ -2591,7 +2602,7 @@ ${action('labelList','Усі схвалені лейбли · '+num(labels.items
 function renderLabels(){
  const rows=activeLabels.slice().sort(compareLabels).slice(0,10),max=level(rows[0])||1;
  $('labelTop').innerHTML=rows.map((x,i)=>`<div class="labelBar"><small>${i+1}</small><span>${e(x.name)}</span><b>${num(level(x))}</b><span class="track"><i style="width:${100*level(x)/max}%"></i></span></div>`).join('');
- $('labelNote').textContent=byPlays?'У повному списку можна порівняти Spotify, YouTube Music і перегляди кліпів.':'Сингл, мініальбом, альбом чи збірка — один реліз.';
+ $('labelNote').textContent=byPlays?'Сума прослуховувань треків лейбла у Spotify і YouTube Music та переглядів кліпів на YouTube.':'Сингл, мініальбом, альбом чи збірка — один реліз.';
  setLabelMode('sortLabel');
 }
 renderLabels();
@@ -2617,7 +2628,7 @@ function drawMilestones(){
  const mini=n=>n>=1000000?num(n/1000000)+' млн':num(n/1000)+' тис.';
  const part=n=>pct(n,S.tracks,n*100<S.tracks?2:1);
  $('milestones').innerHTML=`<div class="spHead">
-  <h3 id="spTitle">${icon('spotify')}Рубежі прослуховувань у Spotify</h3>
+  <h3 id="spTitle">${icon('spotify')}Прослуховування треків у Spotify</h3>
   <div class="switch" role="group" aria-label="Як рахувати треки"><button id="spAtLeast">Досягли рубежу</button><button id="spRanges">За діапазонами</button></div>
  </div><div class="spGrid"><div class="spSummary">
  <p class="sub">Усі треки 2026 року · ${num(S.tracks)}</p>
@@ -2628,7 +2639,7 @@ function drawMilestones(){
  <div id="spRows" role="table" aria-label="Кількість треків і частка від усіх треків"></div></div></div>`;
  function showLevels(ranges){
   $('spRanges').setAttribute('aria-pressed',String(ranges));$('spAtLeast').setAttribute('aria-pressed',String(!ranges));
-  $('spNote').textContent=ranges?'Кожен трек належить лише до одного діапазону.':'Трек із 5 тис. прослуховувань подолав два рубежі — 1 тис. і 5 тис.';
+  $('spNote').textContent=ranges?'Кількість і частка треків у кожному діапазоні прослуховувань.':'Кількість і частка треків, що набрали щонайменше стільки прослуховувань.';
   const values=m.counts.map((n,i)=>ranges?n-(m.counts[i+1]||0):n),max=Math.max(1,...values.slice(ranges?0:1));
   $('spRows').innerHTML=m.limits.map((threshold,i)=>{
    if(!ranges&&i===0)return '';const n=values[i],next=m.limits[i+1];
