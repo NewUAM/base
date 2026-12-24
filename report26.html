@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="nuam-report" content="2026-v18">
+<meta name="nuam-report" content="2026-v19">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#282626">
 <meta name="description" content="Музика України за 2026 рік у цифрах. Релізи, жанри, прослуховування, кліпи, дебютанти й топ-100 треків за даними NUAM.">
@@ -479,7 +479,7 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
  .record .title{grid-column:2/-2;align-self:start}
  .record .position{align-self:start;font-size:13px}
  .sum:before{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-bottom:2px}.record .sum{grid-column:-2/-1;grid-row:1;align-self:start;white-space:nowrap}
- .platform{grid-row:2;text-align:left}
+ .platform{grid-row:2;text-align:left;align-self:end}
  .platform.spotify{grid-column:2}.platform.yt{grid-column:3}.platform.clip{grid-column:4}
  .platform a,.platform span{flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding-top:8px}
  .platform a:before,.platform span:before{font-size:12px;line-height:1.3;color:var(--muted)}
@@ -823,8 +823,9 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
  #aiPlatforms .spread{display:grid;grid-template-columns:1fr}
  #aiPlatforms .switch button{flex:1}
  .compareValues,#aiMetrics td{font-size:15px}
- #aiMetrics tr>:nth-child(2){width:25%}
- #aiMetrics th:first-child{width:43%}
+ #aiMetrics tr>:nth-child(2){width:24%}
+ #aiMetrics th:first-child{width:40%}
+ #aiMetrics thead th:last-child{padding-left:12px;text-wrap:balance}
  #aiMetrics tbody th{font-size:13px}
  .compareLead{font-size:15px;margin-top:12px}
 }
@@ -971,12 +972,12 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
  .crTools{grid-template-columns:1fr;gap:9px}
  .crTools .switch{width:100%}
  .crTools .switch button{flex:1 0 auto;font-size:13px;padding-inline:6px}
- .crRow{grid-template-columns:22px auto auto 1fr 16px;gap:8px 6px;font-size:14px;padding:14px 2px;text-align:left}
+ .crRow{grid-template-columns:22px minmax(46px,1fr) minmax(60px,1.15fr) minmax(94px,1.65fr) 16px;gap:8px 6px;font-size:14px;padding:14px 2px;text-align:left}
  .crRow .crName{grid-column:2/5;font-size:15px}
  .crRow .ic{grid-area:1/5}
  .crHeader{display:none}
  .crRow>span:nth-child(3){grid-column:2}
- .crRow>span:nth-child(4){margin:0 8px}
+ .crRow>span:nth-child(4){text-align:center}
  .crRow>span:nth-child(5){grid-column:4/6;text-align:right}
  .crRow>span:not(.crName) small{display:block;color:var(--muted);font-size:12px;font-weight:400}
  .crHit{flex-wrap:wrap;gap:5px}
@@ -987,8 +988,7 @@ dialog::backdrop{background:#0e0e16bc;backdrop-filter:blur(7px)}
  .crTools .switch button{font-size:12px;padding-inline:3px}
  .crWarning,.crRow,.crBars button,.crSelfBars{font-size:13px}
  .crRow>span:not(.crName) small{font-size:11px}
- .crRow>span:nth-child(4){margin:0 4px}
- .crRow{grid-template-columns:20px auto auto 1fr 16px;column-gap:5px}
+ .crRow{grid-template-columns:20px minmax(43px,1fr) minmax(54px,1.2fr) minmax(90px,1.6fr) 16px;column-gap:5px}
 }
 #duration{--glow:#d7da8b0d;font-variant-numeric:tabular-nums}
 .timeHead,.timeChooser{flex-wrap:wrap}
@@ -1211,7 +1211,7 @@ dialog:has(.vModal){width:min(880px,94vw);height:87dvh}
 .card h3{line-height:1.25;text-wrap:pretty}
 #weekday,#duration,#prior,#soundCompare,#creatorRanks,#categories,#milestones,#aiComparison{margin-top:var(--gap)}
 #weekday{display:grid;grid-template-columns:1fr 1.75fr;align-items:center;gap:0 32px}
-#weekday h3{align-self:end}
+@media(min-width:761px){#weekday h3{align-self:end}}
 #weekday .dayBars{grid-column:2;grid-row:1/4;margin-block:0;min-height:134px}
 .dayDetail{align-self:start;font-variant-numeric:tabular-nums}
 .dayBars button.pointed{background:#ffffff08}
@@ -1344,7 +1344,7 @@ section>.foldButton,#duration .foldButton{margin-top:var(--gap)}
  #ai #aiLines{min-height:194px}
  #ranking .platform a:before,#ranking .platform span:before{font-size:12px}
  .platform a,.platform span{font-size:13px}
- .rankMode{gap:2px 8px;margin-bottom:0}
+ .rankMode{gap:8px;margin-bottom:0}
  #rankTools{align-items:stretch}
  #rankTotal b{font-size:18px}
  #rankTotal{font-size:13px}
@@ -1398,7 +1398,7 @@ section>.foldButton,#duration .foldButton{margin-top:var(--gap)}
  .metric .key{font-size:12px}
  .triptych .big{font-size:17px}
 }
-#videos .foldButton + .grid{margin-top:var(--gap)}
+#videos .foldButton + .grid,#creators .foldButton:not([hidden]) + .grid{margin-top:var(--gap)}
 #videoLevels .vBar{grid-template-columns:148px 1fr 48px;min-height:24px}
 #videoLevels .switch{align-self:flex-start}
 #videoLevels .switch button{white-space:normal}
