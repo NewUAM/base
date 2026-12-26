@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="nuam-report" content="2026-v28">
+<meta name="nuam-report" content="2026-v29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#242424">
 <meta name="description" content="Музика України за 2026 рік у цифрах. Релізи, жанри, прослуховування, кліпи, дебютанти й топ-100 треків за даними NUAM.">
@@ -226,6 +226,32 @@ h1{font:640 min(5.87vw,77px)/1.26 Oswald,Rubik,sans-serif;text-transform:upperca
 .metric+.metric{padding-left:clamp(18px,3vw,48px);border-left:1px solid #ffffff30}
 .metric b{font-size:clamp(22px,3vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.1;transition:color .16s}
 .metric span{line-height:1.4;color:var(--muted);font-size:clamp(13px,1.2vw,16px)}
+#overviewFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,70px);padding:23px 0 19px;border-bottom:1px solid #ffffff40}
+#overviewFacts h2{display:flex;align-items:center;gap:9px;margin-bottom:9px;font:600 clamp(16px,1.38vw,19px)/1.3 Rubik,sans-serif;letter-spacing:-.015em}
+#overviewFacts .ic{color:var(--accent);width:22px;height:22px}
+.factLine{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;color:var(--muted);font-size:clamp(13px,1.12vw,15px);line-height:1.35}
+.factLine+.factLine{border-top:1px solid #ffffff14}
+.factLine b{color:var(--txt);font-size:1.06em;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.factLine:focus-visible,.factLine:focus-visible b{color:var(--accent)}
+@media(hover:hover){.factLine:hover,.factLine:hover b{color:var(--accent);text-decoration:none}}
+@media(max-width:960px) and (min-width:761px){
+ #overviewFacts{column-gap:20px}
+ .factLine{gap:6px;font-size:12.5px}
+}
+@media(max-width:760px){
+ #overviewFacts{grid-template-columns:1fr 1fr;gap:18px 28px;padding:20px 0 13px}
+ #overviewFacts article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+ #overviewFacts article:last-child h2{grid-column:1/-1}
+ #overviewFacts article:last-child .factLine:nth-of-type(2){border-top:0}
+ .factLine{padding:10px 0;font-size:13.5px}
+}
+@media(max-width:600px){
+ #overviewFacts,#overviewFacts article:last-child{display:block}
+ #overviewFacts article+article{margin-top:17px}
+ #overviewFacts article:last-child .factLine:nth-of-type(2){border-top:1px solid #ffffff14}
+ #overviewFacts h2{font-size:17px;margin-bottom:5px}
+ .factLine{font-size:14px;padding:11px 0}
+}
 .split{grid-template-columns:1.58fr 1fr}
 .pair{grid-template-columns:repeat(2,1fr)}
 .grid+.grid,.card+.grid,.grid+.card{margin-top:var(--gap)}
@@ -1757,6 +1783,7 @@ nuam-tick::before{position:absolute;left:50%;transform:translateX(-50%) scaleX(v
 <div class="heroLinks"><a href="#top" id="heroTop">Перейти до топ-100</a><button class="flat" id="method">Як це рахувалося</button></div></div>
 </div>
 <div id="numbers" class="grid"></div>
+<div id="overviewFacts"></div>
 <noscript>Щоб переглянути інтерактивні графіки, увімкніть JavaScript у браузері.</noscript>
 </section>
 <section id="releases" aria-labelledby="releaseTitle" tabindex="-1">
@@ -1965,7 +1992,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let finish=()=>{};
 const running=new WeakMap();
 const numbers=[
- '.metric b','.big','.centerNum','.monthRead b','.col small','.dayBars b','.legend b','.legend small',
+ '.metric b','.factLine b','.big','.centerNum','.monthRead b','.col small','.dayBars b','.legend b','.legend small',
  '.measure b','.labelBar b','.vBar b','.tags b','.debutSources b','.platforms .sub','.hitTable td b',
  '.hitTable td small','.hitMore b','.spStat b','.spRow b','.spRow>span:last-child','#rankTotal b',
  '.crBars b','.crSelfBars b','.tempoFigures strong','.timeThresholds b','.timeLine b','.modeLabels b',
@@ -1978,7 +2005,7 @@ const inView=el=>{
 };
 function read(){
  const blocks=new Map();
- for(const card of document.querySelectorAll('#numbers,main .card')){
+ for(const card of document.querySelectorAll('#numbers,#overviewFacts,main .card')){
   if(card.closest('#top,#genres,#aiMusic')||!inView(card))continue;
   const values=new Map(),bars=new Map(),pies=[],seen=new Map();
   const key=(el,kind)=>{
@@ -2350,7 +2377,7 @@ function readingPosition(){
   if(!r.height||r.bottom<=y||r.top>innerHeight)return;
   candidates.push({selector,index,top:r.top,distance:Math.abs(r.top-y)});
  };
- for(const el of all('main>section,main .card[id],#numbers,#timePlot,#timeCompare,#soundOutcome,#rankTools,#ranking,#pager,#crTable,#bottom'))track(el,'#'+el.id);
+ for(const el of all('main>section,main .card[id],#numbers,#overviewFacts,#timePlot,#timeCompare,#soundOutcome,#rankTools,#ranking,#pager,#crTable,#bottom'))track(el,'#'+el.id);
  for(const sel of sameRow)all(sel).forEach((el,i)=>track(el,sel,i));
  return candidates.sort((a,b)=>a.distance-b.distance)[0]||{fixed:scrollY};
 }
@@ -2704,7 +2731,7 @@ const formats=['Сингли','Мініальбоми','Альбоми','Збі�
 $('formats').innerHTML=`<h3>Формати релізів</h3>${note('Кожен реліз враховано один раз, незалежно від кількості треків.')}${pie(formats,S.total,'релізів')}${link(links.albums,'Знайти альбом у NUAM Albums')}`;
 bindPie('formats',formats,S.total,'релізів');
 const w=S.week,best=Math.max(...w.means);
-$('weekday').innerHTML=`<h3>Нові треки за днями тижня</h3>${note('Середня кількість нових треків за день. Жовтим виділено найвищий показник.')}<div class="dayBars">${w.means.map((n,i)=>`<button class="${n===best?'best':''}" aria-label="${weekday[i]}, у середньому ${tracks(n)}"><b>${n??'—'}</b><i style="height:${n/best*100}%"></i><span>${days[i]}</span></button>`).join('')}</div>`;
+$('weekday').innerHTML=`<h3>Нові треки за днями тижня</h3>${note('У середньому за весь період — '+tracks(Math.round(S.calendar.total/S.calendar.labels.length))+' на день. Враховано лише треки з підтвердженою датою виходу.')}<div class="dayBars">${w.means.map((n,i)=>`<button class="${n===best?'best':''}" aria-label="${weekday[i]}, у середньому ${tracks(n)}"><b>${n??'—'}</b><i style="height:${n/best*100}%"></i><span>${days[i]}</span></button>`).join('')}</div>`;
 $('weekday').insertAdjacentHTML('beforeend','<p class="dayDetail sub" aria-live="polite"></p>');
 all('.dayBars button').forEach((b,i)=>{
  const t=()=>{$('weekday').querySelector('.dayDetail').textContent=weekday[i]+' · у середньому '+num(w.means[i])+', загалом '+tracks(w.sums[i]);all('.dayBars button').forEach(x=>x.classList.toggle('pointed',b===x))};
@@ -2719,6 +2746,36 @@ const clockTime=s=>{
  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 };
 const trackMean=g=>g.n?g.seconds/g.n:null;
+function renderOverviewFacts(){
+ const million=(steps,counts)=>num(counts[steps.indexOf(1000000)]);
+ const v=S.videos,m=S.milestones,musicDays=Math.round(S.seconds/86400);
+ const days=S.calendar.labels.length,avg=days?num(Math.round(S.calendar.total/days)):'—';
+ const groups=[
+  ['Треки й релізи','disc','blue',[
+   ['Усього релізів',num(S.total),'formats'],
+   ['Треків на день у середньому',avg,'weekday'],
+   ['Середня тривалість треку',clockTime(trackMean(S.duration.catalog)),'duration'],
+   ['Музики без перерви',num(musicDays)+' '+plural(musicDays,['доба','доби','діб']),'duration']
+  ]],
+  ['Артисти й лейбли','person','violet',[
+   ['Артисти в базі NUAM',num(S.artists),'artists'],
+   ['Частка активних артистів',pct(S.active,S.artists),'artists'],
+   ['Міста й села артистів',num(S.geography.items.length),'cities'],
+   ['Лейбли з релізами',num(S.labels.items.filter(x=>x.count>0).length),'labelSection']
+  ]],
+  ['Хіти й кліпи','phone','mint',[
+   ['Треки з 1 млн+ у Spotify',million(m.limits,m.counts),'milestones'],
+   ['Кліпи на YouTube',num(v.count),'videos'],
+   ['Кліпи з 1 млн+ переглядів',million(v.thresholds,v.levels),'videoLevels'],
+   ['Перегляди кліпів',num(Y.clipSum),'videos']
+  ]]
+ ];
+ $('overviewFacts').innerHTML=groups.map(([title,mark,color,rows])=>
+  `<article style="--accent:var(--${color})"><h2>${icon(mark)}${title}</h2>${rows.map(([label,value,id])=>
+   `<a class="factLine" href="#${id}"><span>${label}</span><b>${value}</b></a>`).join('')}</article>`
+ ).join('');
+}
+renderOverviewFacts();
 function renderDuration(){
  const {catalog,ai,other,groups,genres:styles}=S.duration,top=reportData.duration.top;
  const minutes=Math.floor(S.seconds/60),days=Math.round(S.seconds/86400);
