@@ -2927,7 +2927,7 @@ function renderVideos(){
   const select=i=>{buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));draw(i)};
   buttons.forEach((b,i)=>b.onclick=()=>select(i));select(index);
  }
- $('videoIntro').innerHTML=`<div class="vKpis"><div><span>Кліпів на YouTube</span>${big(num(v.count))}<small class="vCoverage">Для ${tracks(v.tracks)} <span class="vCoverageEnd">· ${pct(v.tracks,S.tracks)}<button type="button" id="videoHelp" aria-label="Чому кількість треків і кліпів відрізняється?" aria-describedby="videoTooltip" aria-expanded="false">${icon('question')}</button></span><span role="tooltip" id="videoTooltip" hidden>Один кліп може бути пов’язаний із кількома треками, наприклад із різними версіями пісні. Кожен кліп рахуємо один раз. Відсоток показує частку треків, які мають кліп.</span></small></div>`+
+ $('videoIntro').innerHTML=`<div class="vKpis"><div><span>Кліпів на YouTube</span>${big(num(v.count))}<small class="vCoverage">Для ${num(v.tracks)} ${plural(v.tracks,['треку','треків','треків'])} <span class="vCoverageEnd">· ${pct(v.tracks,S.tracks)}<button type="button" id="videoHelp" aria-label="Чому кількість треків і кліпів відрізняється?" aria-describedby="videoTooltip" aria-expanded="false">${icon('question')}</button></span><span role="tooltip" id="videoTooltip" hidden>Один кліп може бути пов’язаний із кількома треками, наприклад із різними версіями пісні. Кожен кліп рахуємо один раз. Відсоток показує частку треків, які мають кліп.</span></small></div>`+
  v.sums.map((n,i)=>`<div><span>${labels[i]}</span>${big(num(n))}</div>`).join('')+'</div>';
  const help=$('videoHelp'),tooltip=$('videoTooltip');
  function explainClips(open){
